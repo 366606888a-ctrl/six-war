@@ -1,4 +1,14 @@
-# 天龙 · 六道争锋
+# 六国志
+
+《六国志》是一部架空历史权谋战争小说，也是一款以同一段历史为背景的限分战棋。旧朝将亡，六地守军奉诏决河。六名领兵人选择抗旨，日后却要为谁能号令天下而战。
+
+**[六国志 · 创作资料目录](docs/liuguozhi/README.md)**　·　[下载全套资料与可编辑原稿（ZIP）](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/liuguozhi.zip)
+
+从[第一回《王景行传诏惊六道　贾子初接旗守北门》](docs/liuguozhi/01.md)读起，或直接查阅[六国人物与关系](docs/liuguozhi/world.md)、[分期编军](docs/liuguozhi/armies.md)和[会战兵书](docs/liuguozhi/army-book.pdf)。
+
+## 试演版 0.1
+
+本节记录原有可玩版本，保留原题《天龙 · 六道争锋》及初版兵将。分期军费和六国兵表在独立编军稿中试排。
 
 两人各用 3000 分组军，在天龙关排兵布阵。开战后，双方在 7 × 11 的棋盘上自动交锋。你可以暂停查看兵将配置，也可以从战报跳回决定胜负的那一刻。
 

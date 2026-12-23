@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六国志 · 分期编军</title>
+<style>
+:root{--ink:#183937;--mute:#5c6962;--paper:#f9f6ec;--white:#fffdf7;--edge:#d7d2c2;--color:#923b2c;--gold:#d9b478;--light:#eeece3;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;color-scheme:light;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#efecdf}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--white);border-radius:4px;padding:.45em .75em;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}
+button{line-height:1.45;transition:background .13s,border-color .13s}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #977327;outline-offset:1px}
+button.active,button.action{background:var(--color);border-color:var(--color);color:white}
+button.lite{color:var(--color);border-color:transparent;background:none;padding:.38em}
+button:hover:enabled{border-color:var(--color);box-shadow:inset 0 0 0 1px var(--color)}
+button svg{width:1.12em;height:1.12em;vertical-align:-.17em;margin-right:.33em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+small,.muted{color:var(--mute)}
+small{font-size:.88em}
+strong{color:var(--color)}
+h1,h2,h3,h4,.serif{font-family:var(--serif);font-weight:700}
+h1{font-size:28px;letter-spacing:.12em}
+h2{font-size:23px}
+h3{font-size:19px}
+em{font-style:normal}
+.wrap{max-width:1188px;margin:auto;padding:0 20px}
+header{color:#fff7e3;background:#163936;border-bottom:3px double #d1ac70;position:relative;isolation:isolate;overflow:hidden}
+header .wrap,.row,.pair{display:flex;align-items:center;gap:9px}
+header .wrap,.pair{justify-content:space-between}
+header .wrap{min-height:76px}
+header button{background:none;border-color:#9fae9566;color:#fff6df;font-size:14px}
+header button:hover:enabled{border-color:var(--gold);box-shadow:none;background:#32524e}
+.jump{display:none}.estimate{display:flex;justify-content:space-between;gap:5px;color:var(--mute);font-size:.9em;margin:-4px 0 11px}.estimate b{color:var(--ink)}.stamp{color:#efce96;border:3px double #efce96;padding:3px 5px 5px;line-height:1.05;letter-spacing:3px;font-size:13px}
+#hills{position:absolute;z-index:-1;bottom:-1px;left:46%;transform:translateX(-50%);height:92px;width:560px;opacity:.5}
+#country{display:grid;grid-template-columns:repeat(6,1fr);margin:17px 0 14px;background:var(--paper);border:1px solid #cfcab9;border-radius:5px;overflow:hidden}
+#country button{min-height:51px;font-size:18px;border:0;border-radius:0;background:none;color:var(--ink);border-right:1px solid var(--edge);letter-spacing:.05em}
+#country button:last-child{border-right:0}
+#country small{font:13px system-ui;margin-left:9px;letter-spacing:0}
+#country .active{background:var(--color);color:white}
+#country .active small{color:#fff8e4}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(361px,1fr);gap:17px;align-items:start}
+.sheet{min-width:0;border:1px solid var(--edge);background:var(--paper);border-radius:6px;box-shadow:0 2px 5px #4d3b2310;overflow:hidden}
+.pad{padding:17px 20px}
+#trait{margin-bottom:13px}
+#trait b{color:var(--color);margin-right:.75em;white-space:nowrap;font-size:17px;font-family:var(--serif)}
+#dets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#dets button{padding:7px 1px;border-color:#bcb9ac}
+#dets b{font-family:var(--serif);font-size:17px}
+#dets small{display:block;font-size:13px}
+#dets .active{border-color:var(--color)}
+#dets .active small{color:#fff7dd}
+#detdetail{padding:9px 0 0}
+#detdetail button,.noshrink{flex-shrink:0}
+#detdetail button{color:var(--color);border-color:var(--color)}
+#status{border-block:1px solid var(--edge);background:#f2efe3;padding:10px 20px}
+#status strong{font:700 24px/1.3 Georgia,serif;margin:0 .15em}
+#status .good{color:#166246}
+#status .invalid,.warning{color:#9a3123}
+progress{appearance:none;-webkit-appearance:none;border:0;width:100%;display:block;height:6px;margin-top:9px;background:#dcd9ce;color:var(--color);border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#dcd9ce}
+progress::-webkit-progress-value{background:var(--color)}
+progress::-moz-progress-bar{background:var(--color)}
+#err{font-size:14px}
+#err:not(:empty){padding-top:6px}
+#board{display:grid;grid-template-columns:16px repeat(7,minmax(0,1fr));gap:4px;text-align:center;align-items:stretch;font-size:13px;color:var(--mute)}
+#board b{align-self:center}
+.tile{min-height:76px;font-size:14px;color:var(--ink);padding:3px 1px;overflow-wrap:anywhere;line-height:1.32;position:relative}
+.tile span,.tile small{display:block}
+.tile small{margin-top:3px;color:#64736c;font-size:12px}
+.tile em{color:#ab7118;font-weight:700}
+.tile.special{background:#faebcb;border-color:#dcc795;color:#6c4317}
+.tile.led{background:#244a46;color:#fffde9;border-color:#244a46}
+.tile.led small,.tile.led em{color:#f6d796}
+.tile.chief{background:var(--color);color:#fffdf5;border-color:var(--color)}
+.tile.empty{font-size:21px;color:#8b968f;border-style:dashed;background:transparent}
+.tile.sel{outline:2px solid #b37a19;outline-offset:0;box-shadow:inset 0 0 0 1px white}
+.tile.error{border:2px solid #bd321d}
+.tile:hover:enabled{box-shadow:inset 0 0 0 1px #cda551}
+#board.armed .tile:not(.sel){border-style:dashed;border-color:var(--color)}
+.legend{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;line-height:1.4;margin:11px 0;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;vertical-align:-1px;height:11px;width:11px;margin-right:5px;border-radius:1px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools button{flex:auto;font-size:14px;padding:.51em .38em}
+#tip{padding:9px 0 0;font-size:13px;color:var(--mute)}
+#tip strong{font-size:15px}
+#editor{position:sticky;top:10px;border-top:4px solid var(--color)}
+#position{font-size:14px;color:var(--mute)}
+#editor h2{color:var(--color)}
+#editor .title{margin:6px 0 0}
+#editor .meta{font-size:13px;margin:5px 0 12px}
+#editor h4{font-size:16px;white-space:nowrap}
+#editor .guide{padding:20px 0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);margin:12px 0;background:#edebdf;border-block:1px solid var(--edge);padding:8px 0;text-align:center}
+.stats small,.stats b{display:block}
+.stats div+div{border-left:1px solid var(--edge)}
+.stats b{font-size:17px}
+.stats small{font-size:12px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:9px;margin-top:7px;align-items:baseline}
+.rule label{font-size:.89em;padding:1px 6px;border:1px solid #a5b5aa;border-radius:3px;color:#234c42;white-space:nowrap}
+.rule.weak label{color:#853c28;border-color:#d8b5a5}
+.weapons{display:flex;gap:7px;flex-wrap:wrap;margin-block:7px}
+.weapons button{flex:1;white-space:nowrap;padding-inline:5px}
+hr{border:0;border-top:1px solid var(--edge);margin:17px 0}
+#chooseLeader{width:100%;margin:8px 0 2px;line-height:1.7;min-height:41px}
+#legendChief{background:#eeeadd;color:#5a4927;padding:9px 12px;font-size:13px;margin-top:10px}
+#sum{margin-top:16px;border-top:1px dashed var(--edge);padding-top:11px}
+.demo{font-size:14px;padding:13px 18px;border-top:1px solid var(--edge);background:#f5f0df}
+.demo strong{white-space:nowrap;margin-right:.4em}
+footer{text-align:center;font-size:13px;letter-spacing:.05em;color:var(--mute);margin:22px 0 28px}
+dialog{width:780px;max-width:94%;max-height:91vh;max-height:91dvh;padding:0;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:8px;box-shadow:0 12px 70px #142e2b66;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0b211fb0}
+body:has(dialog[open]){overflow:hidden}
+.dialogtop{padding:14px 20px 11px;background:#1a3937;color:var(--paper)}
+.dialogtop button{background:none;color:inherit;border-color:#f9f6ec55;padding:0 12px;font-size:22px}
+.dialogtop h2{font-size:20px}
+#dialogmain{overflow:auto;padding:14px 20px 23px;overscroll-behavior:contain}
+#filters{padding:10px 20px;border-bottom:1px solid var(--edge);background:#f3efdf}
+#filters input{flex:1;min-width:92px}
+#filters button{flex-shrink:0}
+#filtered{font-size:13px;padding-top:6px}
+.card{padding:12px 14px;background:var(--white);border:1px solid var(--edge);border-radius:5px;margin-bottom:10px}
+.card:last-child{margin-bottom:0}
+.card summary{font-weight:700}
+.card .entry{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.card .entry button{font-size:14px}
+.card .entry h3{color:var(--color);margin-right:9px;display:inline;font-size:17px}
+.card .entry p{font-size:14px;margin-top:4px}
+.card details{font-size:14px;margin-top:4px}
+.card summary{font-size:13px;color:var(--color)}
+.card .entry .action{min-width:54px}
+.card .row{flex-wrap:wrap}
+.card .weapcard{padding-top:11px}
+#dialogmain ol{padding-left:23px}
+#dialogmain li{margin-bottom:11px;padding-left:4px}
+#dialogmain h3:not(.entry h3){margin-bottom:5px}
+#dialogmain .aside{margin-bottom:12px}
+#dialogmain textarea{width:100%;height:83px;display:block;margin:8px 0;font:15px/1.4 ui-monospace,monospace;word-break:break-all;resize:vertical}
+#dialogmain #saveName{flex:1}
+#dialogmain .status{margin:8px 0;font-size:14px}
+#dialogmain .saved{border-top:1px solid var(--edge);padding:10px 0}
+.saved b{display:block;overflow-wrap:anywhere}
+.hint{padding:8px 0;font-size:13px;color:var(--mute)}
+@media(max-width:1060px){
+.wrap{padding:0 11px}
+main{gap:11px;grid-template-columns:minmax(0,1.6fr) 335px}
+.pad{padding:14px}
+.tile{font-size:13px}
+}
+@media(max-width:895px){
+main{display:flex;flex-direction:column;gap:12px}.jump{display:inline-block}.estimate{font-size:13px}#tip{display:flex;align-items:center;justify-content:space-between;gap:6px}#tip .jump{white-space:nowrap;color:var(--color);border-color:var(--edge);font-size:13px;padding:7px}
+.sheet{width:100%}
+#editor{position:static}
+.wrap{max-width:740px}
+#hills{opacity:.27}
+.tile{font-size:14px}
+}
+@media(max-width:620px){
+:root{font-size:14px}
+.wrap{padding:0 7px}
+header .wrap{min-height:56px}
+header button{padding:6px 7px;font-size:13px}
+header button svg{display:none}
+h1{font-size:21px;letter-spacing:.05em}
+h2{font-size:20px}
+.stamp{font-size:10px;letter-spacing:.1em;padding:3px}
+header .row{gap:5px}
+#country{margin:8px 0}
+#country button{padding:6px 0;font-size:16px;min-height:40px}
+#country small{display:none}
+.pad{padding:11px}
+#trait{margin-bottom:8px}
+#trait b{font-size:15px;margin-right:.5em}
+#dets{gap:4px}
+#dets b{font-size:15px}
+#dets small{font-size:11px}
+#detdetail{padding-top:7px;font-size:13px}
+#detdetail button{padding:7px 6px}
+#status{padding:7px 10px}
+#status .pair{gap:3px;font-size:13px}
+#status strong{font-size:20px}
+progress{margin-top:5px}
+#fields{padding:7px}
+#board{grid-template-columns:12px repeat(7,minmax(0,1fr));gap:3px;font-size:11px}
+.tile{font-size:12px;min-height:67px;line-height:1.21;padding:3px 1px}
+.tile span{max-width:4em;margin:auto;text-wrap:balance}
+.tile small{font-size:10px}
+.legend{font-size:11px;gap:11px;margin:10px 0}
+.tools{gap:4px}
+.tools button{font-size:13px;min-height:36px;padding:6px 5px}
+.tools button svg{display:none}
+#tip{font-size:12px;padding:7px 3px 2px}
+.demo{padding:8px 10px;font-size:13px}
+.dialogtop{padding:10px}
+.dialogtop h2{font-size:17px}
+#filters{padding:9px}
+#filters .row{gap:5px}
+#filters button,#filters input,#filters select{padding:7px 6px}
+#filters input{font-size:16px}
+#dialogmain{padding:9px}
+.card{padding:10px}
+.card .entry{gap:6px}
+.card .entry p{font-size:13px}
+#dialogmain .row{gap:5px}
+}
+@media(max-width:370px){
+.stamp{display:none}
+#board{gap:3px;grid-template-columns:11px repeat(7,minmax(0,1fr))}
+.tile{font-size:11px}
+#status .pair{font-size:12px}
+#status strong{font-size:18px}
+.legend{gap:7px}
+#dets b{font-size:14px}
+#dets small{font-size:10px}
+.tools button{font-size:12px}
+}
+.gate{display:grid;align-items:center;grid-template-columns:1fr 1.2fr;gap:3px 20px;margin:14px 0 0;padding:12px 16px;background:#fbf8ee;border:1px solid var(--edge);border-radius:6px}
+.gate-story{grid-row:1/3;line-height:1.7}
+.gate-story b{font-size:1.14em;margin-right:10px;color:#843c26}
+#switcher{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:6px}
+#switcher button{font-family:var(--serif);font-weight:700;padding:.47em .15em;font-size:16px}
+#switcher .active{background:#19433f;color:#fff5dc;border-color:#19433f}
+.gate-row{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:13px;gap:5px;min-height:26px}
+.gate-row button{padding:2px .3em;flex-shrink:0;text-decoration:underline;text-underline-offset:3px}
+#country{margin:10px 0}
+#demo details{margin-top:8px}
+#demo summary{font-weight:bold;color:var(--color)}
+#demo details p{margin-top:6px}
+#demo details b{padding-right:.5em}
+@media(max-width:930px){
+.gate{display:block;padding:9px 12px;margin:10px 0 0}
+.gate-story{font-size:14px;line-height:1.5}
+#switcher{margin:8px 0 4px}
+}
+@media(max-width:620px){
+.gate{margin:7px 0 0;padding:7px 9px 5px}
+.gate-story{font-size:13px}
+.gate-story b{margin-right:5px}
+#switcher{gap:4px;margin:6px 0 4px}
+#switcher button{font-size:14px;min-height:38px}
+.gate-row{font-size:12px;min-height:20px}
+#country{margin:7px 0}
+}
+@media(max-width:360px){
+#switcher button{font-size:12px}
+.gate-row{font-size:11px}
+}
+@media(max-width:370px){
+.stamp{display:inline-block;font-size:10px;letter-spacing:0;border:1px solid;padding:4px}
+h1{font-size:19px}
+}
+
+.period{display:grid;grid-template-columns:minmax(390px,1fr) auto;gap:8px 22px;align-items:center;background:#fbf8ee;padding:10px 14px;margin-top:13px;border:1px solid var(--edge);border-radius:6px}
+#periods{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+#periods button{font:700 17px/1.5 var(--serif);padding:9px 3px;white-space:nowrap}
+#periods .active{background:#1e4844;color:#fff2d2;border-color:#1e4844}
+.funds{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px}
+.funds input{font:700 17px/1.2 Georgia,serif;width:103px;color:#713824;padding:7px 8px}
+.funds button{padding:6px 1px;text-decoration:underline;text-underline-offset:3px}
+#fundWarning{grid-column:1/-1;font-size:13px}
+.earlywood{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.earlywood b{font:700 19px/1.4 var(--serif);color:var(--color)}
+.earlywood .strap{font-size:14px}
+.earlywood small{font-size:13px}
+.earlywood button{grid-column:2;grid-row:1/4;align-self:center;color:var(--color);border-color:var(--color)}
+.demo p{margin-top:5px}
+.demo button{margin-top:7px;color:var(--color);font-size:13px}
+.guideEarly{background:#efeadb;color:#514328;padding:8px 12px;margin-top:9px;font-size:14px}
+@media(max-width:855px){.period{grid-template-columns:1fr;margin-top:8px;gap:8px;padding:9px}.funds{justify-content:center}.funds input{padding:5px 8px}#periods button{font-size:16px;padding:7px 3px}.earlywood .strap{font-size:13px}}
+@media(max-width:620px){.period{gap:6px;padding:7px 8px 5px}.earlywood b{font-size:16px}.earlywood .strap,.earlywood small{font-size:12px}.earlywood{gap:3px 7px}.earlywood button{padding:7px 5px;font-size:13px}.funds{font-size:13px;gap:6px}.funds input{width:86px}#periods button{font-size:15px}}
+@media(max-width:350px){#periods button{font-size:13px}.funds{gap:4px}.earlywood b{font-size:15px}}
+
+</style>
+</head>
+<body>
+<header>
+<svg id="hills" viewBox="0 0 560 92" fill="none" aria-hidden="true">
+<circle cx="363" cy="44" r="24" fill="#dec391" opacity=".52"/>
+<path d="M0 83l100-28 42 8 92-40 54 27 34-11 64 27 73-28 101 52H0" fill="#45615a"/>
+<path d="M0 92l171-29 34 5 130-23 36 12 39-14 13 4 45-23 92 68" fill="#244b44"/>
+<path d="M64 88l120-25 21 5 73-15 15 3 37-14 42 18 37-11 12 3 47-26 86 61M262 80l32-18 36-20-12 18 21-9 23 7M446 58l23-31-5 15 16-6" stroke="#d6c391" stroke-width=".8"/>
+<path d="M0 92l154-9 39 3 102-15 47 6 68-21 33 15 30-6 87 27" fill="#163936"/>
+</svg>
+<div class="wrap">
+<div class="row"><h1>六国志</h1><span class="stamp serif">分期编军</span></div>
+<div class="row"><button data-do="book">兵册</button><button data-do="rules">规则</button><button data-do="save">存取阵容</button></div>
+</div>
+</header>
+<div class="wrap">
+<section class="period" aria-label="历史时期和军费">
+ <div id="periods" role="group" aria-label="历史时期"></div>
+ <div class="funds" role="group" aria-label="军费试算">
+  <label for="budget">军费试算</label><input id="budget" type="number" inputmode="numeric" min="1" step="1" aria-label="本时期军费上限"><span>分</span>
+  <button data-do="defaultBudget" class="lite" id="budgetReset"></button>
+ </div>
+ <div id="fundWarning" class="warning" role="status" hidden>请填正整数。当前仍按上次有效军费计算。</div>
+</section>
+<section aria-label="北门试排" class="gate">
+<div class="gate-story"><b class="serif">北门</b><span>东浮桥已封。裴照夜护粮到关外，沈砺川拒绝增兵，只开侧门放粮。两军未交战。</span></div>
+<div id="switcher" role="group" aria-label="试排方式"></div>
+<div class="gate-row"><span id="gate-note"></span><button id="restoreGate" class="lite" data-do="original" hidden>恢复原阵</button></div>
+</section>
+<nav id="country" aria-label="国家"></nav>
+<main>
+<section class="sheet">
+<div id="guard-intro" class="pad earlywood"></div><div class="pad" id="late-intro">
+<div id="trait"></div>
+<div id="dets" role="group" aria-label="军制"></div>
+<div id="detdetail" class="pair"></div>
+</div>
+<div id="status" aria-live="polite"></div>
+<div class="pad" id="fields">
+<div id="board" role="group" aria-label="前中后三排，每排七格"></div>
+<div class="legend"><span><i style="background:var(--color)"></i>主将</span><span id="extraLegend"><i style="background:#244a46"></i>将领</span><span id="specialLegend"><i style="background:#faebcb;border:1px solid #cfac71"></i>特色兵</span><span>◆ 换装</span><span>金框为选中格</span></div>
+<div class="tools" id="tools"></div>
+<p id="tip" aria-live="polite"></p>
+</div>
+<div class="demo" id="demo"></div>
+</section>
+<aside class="sheet pad" id="editor"></aside>
+</main>
+<footer>六国志 · 分期编军　／　仅供试排，尚未实装战斗</footer>
+</div>
+<dialog id="panel" aria-labelledby="dialogtitle">
+<div class="pair dialogtop"><h2 id="dialogtitle"></h2><button aria-label="关闭" data-do="close">×</button></div>
+<div id="filters" hidden></div><div id="dialogmain"></div>
+</dialog>
+<script>
+'use strict';
+const DATA={"rules":["选一国和一种军制。每军至多5000分，战场11行×7列，己方前、中、后三排各7格，1至21队自由布置。","每国20张兵牌。乡勇、刀盾、长枪、步弓各限6队。军制再指定一种主力限6队。镇军限1队，其余各限3队。无需凑满主力。","将领至少一位，任选一人任主将。每位限一次，每队至多一将。兵将同格，军费相加。主将队每局首次受到致命一击时保留1点耐久。","同一兵牌的两套武备同价、共用招募上限。换装替换射程、伤害、穿甲、本领与短板。军规、军制、将领和兵牌效果都自动触发。","人数是编制说明。耐久、伤害均按整队计算。移动和射程以格计，射程为0表示无攻击。轻、中、重甲分别有1、2、3层。","每点穿甲抵消一层甲，每层余甲减伤15%，最后四舍五入。伤害试算不含额外本领。耐久归零即溃败，所属将领随队退场。","相邻含斜角。冲锋指近战骑兵或战象连续移动至少两格后接敌。隐蔽可躲避远射锁定。无空格不能移位，追击和补射仍受路径或射程限制。","全书为独立编军设计稿。分值、伤害与触发效果供试排，尚未经过实战平衡。"],"factions":[{"name":"晋阳","color":"923b2c","trait":"合击","effect":"敌军与我军近战时，另一队对它造成的伤害提高15%。","theme":"谁先把人缠住，谁从侧面打第二下？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"郡兵","role":"刀盾","group":"本国","cost":195,"size":"16人","armor":"中","move":1,"hp":880,"weapon":"环刀盾","range":1,"atk":111,"ap":0,"skill":"首轮减半正面箭伤","weak":"侧面无盾","alt":{"weapon":"钩镰盾","range":1,"atk":98,"ap":0,"skill":"首击让敌军停步一轮","weak":"怕远射"}},{"id":3,"name":"关口枪兵","role":"长枪","group":"本国","cost":220,"size":"16人","armor":"中","move":1,"hp":820,"weapon":"拒马枪","range":1,"atk":120,"ap":1,"skill":"停步后截停正面冲锋","weak":"怕侧袭","alt":{"weapon":"短矛束","range":2,"atk":112,"ap":0,"skill":"边走边投，优先打骑兵","weak":"拦不住重骑"}},{"id":4,"name":"北门甲士","role":"重步","group":"本国","cost":305,"size":"12人","armor":"重","move":1,"hp":1030,"weapon":"铁锏","range":1,"atk":144,"ap":1,"skill":"身后有友军时近战减伤20%","weak":"怕侧面分割","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"军府弩手","role":"步弩","group":"本国","cost":245,"size":"10人","armor":"中","move":1,"hp":600,"weapon":"脚踏弩","range":4,"atk":145,"ap":2,"skill":"优先射击挡路的枪兵","weak":"调头慢","alt":null},{"id":7,"name":"马营铳手","role":"火铳","group":"本国","cost":270,"size":"10人","armor":"轻","move":1,"hp":555,"weapon":"长火铳","range":4,"atk":154,"ap":2,"skill":"邻骑冲锋时优先射其目标","weak":"怕单独作战","alt":null},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"驿路轻骑","role":"轻骑","group":"本国","cost":225,"size":"8骑","armor":"轻","move":3,"hp":625,"weapon":"马刀","range":1,"atk":122,"ap":0,"skill":"绕向最近的敌方射手","weak":"闯不动枪阵","alt":null},{"id":10,"name":"汾河弓骑","role":"弓骑","group":"本国","cost":280,"size":"8骑","armor":"轻","move":3,"hp":605,"weapon":"角弓","range":3,"atk":127,"ap":1,"skill":"同列友军接敌后横移一格射击","weak":"密阵难移","alt":null},{"id":11,"name":"并州重骑","role":"重骑","group":"本国","cost":350,"size":"8骑","armor":"重","move":2,"hp":980,"weapon":"骑槊","range":1,"atk":166,"ap":1,"skill":"冲锋命中额外造成80伤害","weak":"怕迎面长枪","alt":{"weapon":"铁骨朵","range":1,"atk":145,"ap":2,"skill":"贴身第二轮起多打40伤害","weak":"首击较弱"}},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"陷阵斧兵","role":"破盾","group":"特色","cost":275,"size":"12人","armor":"中","move":1,"hp":815,"weapon":"破门斧","range":1,"atk":155,"ap":1,"skill":"首击使敌方盾牌本轮失效","weak":"接敌前怕射","alt":{"weapon":"钩斧","range":2,"atk":130,"ap":1,"skill":"首击将敌人拉近一格","weak":"怕重甲硬扛"}},{"id":18,"name":"赤羽射手","role":"狙射","group":"特色","cost":280,"size":"10人","armor":"轻","move":1,"hp":590,"weapon":"赤羽重箭","range":5,"atk":148,"ap":1,"skill":"可越阵射击已接战的敌人","weak":"无前军难射","alt":{"weapon":"鸣镝","range":5,"atk":119,"ap":0,"skill":"首个目标本轮受射伤增加25%","weak":"怕误标诱兵"}},{"id":19,"name":"传骑","role":"传令","group":"特色","cost":165,"size":"4骑","armor":"轻","move":3,"hp":485,"weapon":"铜角","range":0,"atk":0,"ap":0,"skill":"相邻友骑首轮多走一格","weak":"骑队易脱节","alt":null},{"id":20,"name":"具装槊骑","role":"镇军","group":"特色","cost":450,"size":"10骑","armor":"重","move":2,"hp":1160,"weapon":"破阵长槊","range":1,"atk":205,"ap":2,"skill":"冲锋连伤目标后队一半","weak":"怕枪阵","alt":{"weapon":"横刀","range":1,"atk":180,"ap":1,"skill":"近战横扫左右邻敌各半伤","weak":"怕单列重甲"}}],"leaders":[{"name":"王岳","cost":210,"can":[11,17,20],"skill":"本队首击使敌方一轮内无法移动","rank":"领袖"},{"name":"裴照夜","cost":165,"can":[9,10,11,20],"skill":"邻骑首次冲锋时，本队可跟进一格补击","rank":"副帅"},{"name":"沈砺川","cost":140,"can":[2,3,4,17],"skill":"本队分担正后方友军一半的首次伤害","rank":"副将"},{"name":"燕疏桐","cost":145,"can":[5,6,7,18],"skill":"本队首次遭远射时可立即回射一次","rank":"副将"}],"dets":[{"name":"骑军","promote":11,"skill":"每队骑兵首次冲锋后，可向空侧格撤一步。","plan":"重骑分列两翼，王岳带槊骑找缺口。敌军密布长枪时，把两队重骑改用铁骨朵打缠斗。","grid":[{"id":11,"alt":false,"leader":"裴照夜","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":11,"alt":true,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"王岳","chief":true},{"id":5,"alt":false,"leader":"","chief":false},{"id":11,"alt":true,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},null,{"id":9,"alt":false,"leader":"","chief":false},{"id":4,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},null,{"id":9,"alt":false,"leader":"","chief":false},null],"count":18,"total":5000},{"name":"先登军","promote":17,"skill":"每队步兵首次接敌时，正后方一队可隔阵补一次半伤攻击。","plan":"破门斧破盾，钩斧留下轻兵。前后排贴得太近，容易一起吃到石弹。","grid":[{"id":9,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"王岳","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":16,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":4,"alt":false,"leader":"沈砺川","chief":true},{"id":17,"alt":true,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},null,{"id":12,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"燕疏桐","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false}],"count":19,"total":5000},{"name":"射声军","promote":18,"skill":"每队射手首次命中交战中的敌人时，追加半伤一箭。","plan":"鸣镝先标人，重箭越阵点杀。若两翼守不住，弓手来不及调头。","grid":[{"id":9,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":4,"alt":false,"leader":"沈砺川","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":18,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":15,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"燕疏桐","chief":true},{"id":18,"alt":true,"leader":"","chief":false},null,{"id":10,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false}],"count":19,"total":5000}]},{"name":"临津","color":"16647a","trait":"护航","effect":"每队首次跌至半血时，相邻友军替它分担下一击的一半伤害。","theme":"让对手先打哪一队，哪支后备队接手？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"护税刀手","role":"刀盾","group":"本国","cost":210,"size":"14人","armor":"中","move":1,"hp":845,"weapon":"舷刀盾","range":1,"atk":116,"ap":0,"skill":"替相邻弩手挡第一支箭","weak":"怕破盾斧","alt":{"weapon":"短柄船斧","range":1,"atk":133,"ap":1,"skill":"对盾兵首击多造成55伤害","weak":"缺掩护"}},{"id":3,"name":"渡口枪手","role":"长枪","group":"本国","cost":210,"size":"14人","armor":"中","move":1,"hp":780,"weapon":"钩枪","range":1,"atk":118,"ap":0,"skill":"命中冲锋者使其停步","weak":"怕步弓消耗","alt":{"weapon":"长船钩","range":2,"atk":100,"ap":0,"skill":"把最近的轻甲敌人拉近一格","weak":"拖不动重甲"}},{"id":4,"name":"码头甲士","role":"重步","group":"本国","cost":285,"size":"12人","armor":"重","move":1,"hp":930,"weapon":"铁锚锤","range":1,"atk":152,"ap":1,"skill":"停步时免疫击退和拖曳","weak":"慢于快骑","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"水营弩手","role":"步弩","group":"本国","cost":245,"size":"12人","armor":"轻","move":1,"hp":580,"weapon":"连弩","range":4,"atk":133,"ap":0,"skill":"连续射同一队时伤害加35","weak":"怕频繁换靶","alt":{"weapon":"钢弩","range":5,"atk":140,"ap":2,"skill":"首箭优先射击重甲","weak":"怕轻兵贴身"}},{"id":7,"name":"巡港铳手","role":"火铳","group":"本国","cost":275,"size":"10人","armor":"中","move":1,"hp":610,"weapon":"船铳","range":3,"atk":160,"ap":1,"skill":"迎击两格内骑兵时加50伤害","weak":"射程偏短","alt":null},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"盐道快骑","role":"轻骑","group":"本国","cost":210,"size":"7骑","armor":"轻","move":3,"hp":590,"weapon":"短刀","range":1,"atk":115,"ap":0,"skill":"优先追击生命低于一半的目标","weak":"怕假退诱敌","alt":null},{"id":10,"name":"巡岸弓骑","role":"弓骑","group":"本国","cost":270,"size":"8骑","armor":"轻","move":3,"hp":595,"weapon":"骑弓","range":4,"atk":116,"ap":0,"skill":"两翼起步时首箭减速一轮","weak":"怕重甲","alt":null},{"id":11,"name":"商路甲骑","role":"重骑","group":"本国","cost":325,"size":"7骑","armor":"重","move":2,"hp":915,"weapon":"铁枪","range":1,"atk":157,"ap":1,"skill":"相邻射手受袭时优先反冲","weak":"难追快骑","alt":null},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"舷盾卫","role":"护卫","group":"特色","cost":290,"size":"14人","armor":"重","move":1,"hp":960,"weapon":"长舷盾","range":1,"atk":97,"ap":0,"skill":"为正后方友军挡下首次远射","weak":"绕后无效","alt":{"weapon":"短舷盾","range":1,"atk":119,"ap":0,"skill":"首次受近战时反击半伤","weak":"怕长弓"}},{"id":18,"name":"缉私弩手","role":"缠截","group":"特色","cost":260,"size":"8人","armor":"中","move":1,"hp":565,"weapon":"索弩","range":4,"atk":118,"ap":0,"skill":"首箭截停最快的可射敌人","weak":"易被骗箭","alt":null},{"id":19,"name":"登船刀手","role":"突袭","group":"特色","cost":235,"size":"10人","armor":"轻","move":2,"hp":670,"weapon":"抓钩刀","range":1,"atk":140,"ap":0,"skill":"绕开拒马直取器械","weak":"怕重步","alt":{"weapon":"凿舱斧","range":1,"atk":125,"ap":2,"skill":"攻击器械多造成80伤害","weak":"怕被截住"}},{"id":20,"name":"绞车重弩队","role":"镇军","group":"特色","cost":420,"size":"2具8人","armor":"中","move":1,"hp":825,"weapon":"穿舷铁矢","range":6,"atk":218,"ap":3,"skill":"优先射击最重甲的敌人","weak":"怕两翼突袭","alt":{"weapon":"缆钩","range":5,"atk":159,"ap":1,"skill":"首箭拉近目标两格","weak":"容易引敌入阵"}}],"leaders":[{"name":"刘济","cost":185,"can":[2,6,17,18],"skill":"本队首次替邻队分伤时免去该笔伤害","rank":"领袖"},{"name":"温九衡","cost":145,"can":[2,3,4,17],"skill":"本队截停首个从身旁经过的骑兵","rank":"副帅"},{"name":"宁含镜","cost":150,"can":[9,12,19],"skill":"本队优先绕向军医，首次近战加60伤害","rank":"副将"},{"name":"秦连弦","cost":175,"can":[6,18,20],"skill":"本队首轮射击向同一目标追加一发半伤弩矢","rank":"副将"}],"dets":[{"name":"巡江军","promote":6,"skill":"射手本轮未移动，首次击溃敌人时可转射一击，伤害减半。","plan":"连弩打轻兵，钢弩找重甲。把敌人挡在岸线外，别让骑兵同时贴住两翼。","grid":[{"id":9,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"温九衡","chief":false},{"id":2,"alt":false,"leader":"刘济","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":6,"alt":true,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"秦连弦","chief":true},{"id":6,"alt":true,"leader":"","chief":false},null,{"id":12,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":13,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false}],"count":19,"total":5000},{"name":"登岸军","promote":19,"skill":"每队从最外列出发的轻甲兵首次挨射时只受一半伤害。","plan":"刀手沿左右两路抢器械，外侧夹带斥候探伏。对手留重步看炮时要避开硬碰。","grid":[{"id":19,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":4,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"宁含镜","chief":true},{"id":19,"alt":true,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":6,"alt":true,"leader":"","chief":false},{"id":17,"alt":false,"leader":"温九衡","chief":false},{"id":6,"alt":true,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":19,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":13,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false}],"count":21,"total":5000},{"name":"护运军","promote":17,"skill":"每队盾兵第一次替友军挡箭或分伤后，回复自身80点耐久。","plan":"舷盾两两互保，重弩从空隙射击。对方改用抛石机时，拉大盾组间距。","grid":[{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":2,"alt":false,"leader":"刘济","chief":true},{"id":17,"alt":true,"leader":"","chief":false},{"id":17,"alt":false,"leader":"温九衡","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":15,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":5,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},null],"count":19,"total":5000}]},{"name":"玄丘","color":"6b4252","trait":"接旗","effect":"友军溃败后，最近的另一队接旗，下一击伤害提高40%，不能叠加。","theme":"把哪一队放在前军身后，接下第一面旗？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"乡社盾兵","role":"刀盾","group":"本国","cost":170,"size":"18人","armor":"中","move":1,"hp":770,"weapon":"团盾","range":1,"atk":92,"ap":0,"skill":"首次受近战后令身后友军前进一步","weak":"难抗重步","alt":{"weapon":"双刀","range":1,"atk":121,"ap":0,"skill":"半血后近战加30伤害","weak":"怕弓弩"}},{"id":3,"name":"乡兵长枪队","role":"长枪","group":"本国","cost":195,"size":"18人","armor":"中","move":1,"hp":785,"weapon":"木柄长枪","range":1,"atk":114,"ap":0,"skill":"密集站位时截停正面冲锋","weak":"怕被分割","alt":{"weapon":"掷矛","range":2,"atk":106,"ap":1,"skill":"半血后可在移动中投射","weak":"难守单路"}},{"id":4,"name":"城垣甲兵","role":"重步","group":"本国","cost":265,"size":"14人","armor":"重","move":1,"hp":915,"weapon":"钉锤","range":1,"atk":135,"ap":1,"skill":"接旗后下一击无视护甲","weak":"未接旗偏弱","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"营垒弩手","role":"步弩","group":"本国","cost":230,"size":"12人","armor":"中","move":1,"hp":580,"weapon":"腰弩","range":4,"atk":132,"ap":1,"skill":"优先射击刚击溃友军的目标","weak":"怕对方诱射","alt":null},{"id":7,"name":"墓道铳手","role":"火铳","group":"本国","cost":250,"size":"10人","armor":"轻","move":1,"hp":530,"weapon":"短火铳","range":3,"atk":149,"ap":2,"skill":"半血后首轮齐射加45伤害","weak":"难抗先手","alt":null},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"乡里义骑","role":"轻骑","group":"本国","cost":195,"size":"9骑","armor":"轻","move":3,"hp":595,"weapon":"短矛","range":1,"atk":108,"ap":0,"skill":"邻军溃败时可向其空位移动","weak":"怕被调走","alt":null},{"id":10,"name":"巡陵弓骑","role":"弓骑","group":"本国","cost":255,"size":"8骑","armor":"轻","move":3,"hp":570,"weapon":"短角弓","range":3,"atk":115,"ap":0,"skill":"接旗后可退一格射击","weak":"要留退路","alt":null},{"id":11,"name":"北原甲骑","role":"重骑","group":"本国","cost":330,"size":"8骑","armor":"重","move":2,"hp":945,"weapon":"冲阵槊","range":1,"atk":159,"ap":1,"skill":"冲锋优先找刚击溃友军的敌人","weak":"怕撞入枪阵","alt":{"weapon":"长柄钩","range":1,"atk":137,"ap":1,"skill":"侧击使目标下轮无法移动","weak":"正面较弱"}},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"宗兵","role":"接防","group":"特色","cost":145,"size":"20人","armor":"轻","move":1,"hp":665,"weapon":"家传短矛","range":1,"atk":98,"ap":0,"skill":"邻队溃败时可立即填补其空格","weak":"容易被诱离","alt":{"weapon":"长竹枪","range":1,"atk":107,"ap":0,"skill":"接旗后截停下一次冲锋","weak":"怕远射"}},{"id":18,"name":"守陵甲士","role":"重步","group":"特色","cost":315,"size":"12人","armor":"重","move":1,"hp":1080,"weapon":"铁面步槊","range":1,"atk":143,"ap":1,"skill":"接旗后首次受击减伤一半","weak":"怕绕过前排","alt":{"weapon":"破甲锤","range":1,"atk":156,"ap":2,"skill":"攻击半血以下敌人加35伤害","weak":"难挡集火"}},{"id":19,"name":"敢死队","role":"突击","group":"特色","cost":225,"size":"14人","armor":"轻","move":2,"hp":710,"weapon":"双手刀","range":1,"atk":145,"ap":1,"skill":"半血后近战伤害提高一半","weak":"怕先手齐射","alt":null},{"id":20,"name":"玄甲亲骑","role":"镇军","group":"特色","cost":435,"size":"10骑","armor":"重","move":2,"hp":1130,"weapon":"长刃槊","range":1,"atk":196,"ap":2,"skill":"接旗后可立即向目标移动两格","weak":"可能冲过头","alt":{"weapon":"连枷","range":1,"atk":182,"ap":1,"skill":"击溃敌人时横扫邻敌各半伤","weak":"怕单队重甲"}}],"leaders":[{"name":"贾朔","cost":195,"can":[4,11,17,20],"skill":"本队可越过一格距离优先接旗","rank":"领袖"},{"name":"罗照雪","cost":155,"can":[2,4,18,19],"skill":"本队首次跌至半血后减伤一半，持续一轮","rank":"副帅"},{"name":"陆无咎","cost":145,"can":[9,10,11,19],"skill":"本队追击击溃友军的敌人时每轮多走一格","rank":"副将"},{"name":"殷枯荣","cost":135,"can":[3,6,16,17],"skill":"邻军首次溃败时，本队医治最近伤兵120点","rank":"副将"}],"dets":[{"name":"乡兵军","promote":17,"skill":"每支接旗的步兵可向原持旗位置移动一格。","plan":"宗兵分成前后两线，后列用长竹枪接住反冲。最怕敌人越过前线打弩手。","grid":[{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"罗照雪","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":4,"alt":false,"leader":"贾朔","chief":true},{"id":18,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"陆无咎","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"殷枯荣","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false}],"count":21,"total":5000},{"name":"守备军","promote":18,"skill":"每队重甲步兵第一次接旗时回复自身120点耐久。","plan":"盾兵先接，守陵甲士跟上轮换。遇到成排火铳，别把重甲堵在一条路。","grid":[{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":18,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"罗照雪","chief":true},{"id":18,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":18,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"殷枯荣","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false}],"count":21,"total":5000},{"name":"北原骑军","promote":11,"skill":"每队骑兵首次接旗时，下一次冲锋不受拒马影响。","plan":"敢死队探路，甲骑从侧后接旗追击。拒马能闯，长枪依然能把骑兵拦住。","grid":[{"id":11,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":11,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"罗照雪","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":11,"alt":true,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},null,{"id":6,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},null,{"id":20,"alt":false,"leader":"贾朔","chief":true}],"count":19,"total":5000}]},{"name":"铎城","color":"945326","trait":"凿甲","effect":"每支敌军首次受到我军穿甲攻击后，护甲降一层至战斗结束。","theme":"用便宜的一击先开甲，还是把重炮留给第一排？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"炉工盾兵","role":"刀盾","group":"本国","cost":220,"size":"14人","armor":"中","move":1,"hp":910,"weapon":"铁皮盾","range":1,"atk":111,"ap":0,"skill":"停步时正面远射减伤三成","weak":"怕侧击","alt":{"weapon":"开窗盾","range":1,"atk":96,"ap":0,"skill":"正后方铳手能隔盾开火","weak":"怕重步突入"}},{"id":3,"name":"矿道枪兵","role":"长枪","group":"本国","cost":235,"size":"14人","armor":"中","move":1,"hp":860,"weapon":"铁头枪","range":1,"atk":116,"ap":1,"skill":"站稳后截停正面冲锋","weak":"怕射手","alt":{"weapon":"绊马索","range":2,"atk":92,"ap":0,"skill":"首击使骑兵停步一轮","weak":"怕步兵推进"}},{"id":4,"name":"铁场甲兵","role":"重步","group":"本国","cost":305,"size":"12人","armor":"重","move":1,"hp":1000,"weapon":"双手锤","range":1,"atk":148,"ap":2,"skill":"面对已凿甲目标时伤害加30","weak":"移动慢","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"作坊弩手","role":"步弩","group":"本国","cost":255,"size":"10人","armor":"中","move":1,"hp":620,"weapon":"铁臂弩","range":4,"atk":133,"ap":2,"skill":"优先攻击尚未凿甲的敌人","weak":"难集中火力","alt":null},{"id":7,"name":"营造铳手","role":"火铳","group":"本国","cost":280,"size":"10人","armor":"中","move":1,"hp":630,"weapon":"长铳","range":5,"atk":150,"ap":2,"skill":"停步一轮后射击加35伤害","weak":"怕绕后","alt":{"weapon":"霰铳","range":3,"atk":143,"ap":0,"skill":"左右邻敌各受一半伤害","weak":"怕重甲单队"}},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"巡道轻骑","role":"轻骑","group":"本国","cost":235,"size":"7骑","armor":"轻","move":3,"hp":590,"weapon":"短铳","range":2,"atk":120,"ap":1,"skill":"首次开火后可向后撤一格","weak":"退路容易堵","alt":{"weapon":"马锤","range":1,"atk":128,"ap":1,"skill":"攻击器械加60伤害","weak":"怕枪兵"}},{"id":10,"name":"驮队弓骑","role":"弓骑","group":"本国","cost":260,"size":"8骑","armor":"轻","move":2,"hp":645,"weapon":"骑弩","range":3,"atk":125,"ap":1,"skill":"优先护卫受近战攻击的器械","weak":"不善远追","alt":null},{"id":11,"name":"押车甲骑","role":"重骑","group":"本国","cost":340,"size":"7骑","armor":"重","move":2,"hp":995,"weapon":"马锤","range":1,"atk":151,"ap":2,"skill":"冲锋已凿甲目标可击退一格","weak":"难追弓骑","alt":null},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"扣甲盾卫","role":"护卫","group":"特色","cost":310,"size":"12人","armor":"重","move":1,"hp":1060,"weapon":"连环盾","range":1,"atk":117,"ap":0,"skill":"与相邻盾兵均摊正面首击","weak":"落单失效","alt":null},{"id":18,"name":"凿城锤兵","role":"破盾","group":"特色","cost":280,"size":"12人","armor":"中","move":1,"hp":850,"weapon":"长柄锤","range":1,"atk":152,"ap":2,"skill":"首击盾兵使其停手一轮","weak":"怕被围","alt":{"weapon":"凿岩镐","range":1,"atk":138,"ap":3,"skill":"命中器械使其停射一轮，每队一次","weak":"怕轻兵群"}},{"id":19,"name":"短铳班","role":"近射","group":"特色","cost":245,"size":"8人","armor":"中","move":1,"hp":615,"weapon":"双管短铳","range":2,"atk":156,"ap":1,"skill":"首次被突近时抢射一轮","weak":"打不远","alt":null},{"id":20,"name":"铸铁炮班","role":"镇军","group":"特色","cost":445,"size":"1门8人","armor":"中","move":1,"hp":865,"weapon":"实心弹","range":7,"atk":212,"ap":3,"skill":"同列穿透其后两队各半伤","weak":"怕侧路突袭","alt":{"weapon":"散子弹","range":4,"atk":168,"ap":0,"skill":"目标相邻敌军各受半伤","weak":"怕敌军散开"}}],"leaders":[{"name":"于砺","cost":190,"can":[2,4,17,18],"skill":"本队每局首次被穿甲时忽略该次穿甲","rank":"领袖"},{"name":"雷铁生","cost":160,"can":[3,4,18],"skill":"本队可隔着本方盾兵攻击正前方敌人","rank":"副帅"},{"name":"辛红绡","cost":165,"can":[7,9,19,20],"skill":"本队首次开火对目标邻敌各追加40点伤害","rank":"副将"},{"name":"鲁青禾","cost":135,"can":[13,14,15,20],"skill":"本队每轮为最近的受损器械修复65点耐久","rank":"副将"}],"dets":[{"name":"炮营","promote":7,"skill":"每队铳手或器械首次击中已凿甲目标时，追加一发半伤射击。","plan":"轻弩先开甲，长铳接射，重炮盯正中。敌军转向两翼时，散子弹更容易打到人。","grid":[{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":true,"leader":"","chief":false},{"id":2,"alt":true,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":true,"leader":"","chief":false},{"id":2,"alt":true,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":7,"alt":true,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":7,"alt":true,"leader":"辛红绡","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},null,{"id":7,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"鲁青禾","chief":true},{"id":6,"alt":false,"leader":"","chief":false},null,null],"count":18,"total":5000},{"name":"攻城营","promote":18,"skill":"每队重步或锤兵贴近盾兵时，首次受到的远射减半。","plan":"雷铁生躲在盾后开路，两侧用镐手拆器械。若守军不带盾牌，长柄锤会少一手控制。","grid":[{"id":19,"alt":false,"leader":"","chief":false},{"id":18,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"于砺","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":18,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":2,"alt":false,"leader":"","chief":false},{"id":2,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"雷铁生","chief":true},{"id":2,"alt":true,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},null,{"id":12,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false}],"count":19,"total":5000},{"name":"巡道营","promote":9,"skill":"每队轻骑首次凿甲后，最近的铳手可向该目标补一发半伤射击。","plan":"短铳骑抢先开甲，马锤骑绕炮，铳班留在中路。骑兵走得太快就会脱离射程。","grid":[{"id":9,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"于砺","chief":true},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"辛红绡","chief":false},{"id":9,"alt":true,"leader":"","chief":false},{"id":9,"alt":true,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},null,{"id":10,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false}],"count":20,"total":5000}]},{"name":"上京","color":"415b8c","trait":"列阵","effect":"盾兵正后方紧邻一队友军时，盾兵正面减伤20%，后队能隔盾攻击。","theme":"一列只放一队厚盾，身后该站弩手还是长戟？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"城门盾卒","role":"刀盾","group":"本国","cost":215,"size":"16人","armor":"中","move":1,"hp":910,"weapon":"门盾","range":1,"atk":102,"ap":0,"skill":"挡下正面第一发箭矢","weak":"怕穿甲铳","alt":{"weapon":"腰刀圆盾","range":1,"atk":120,"ap":0,"skill":"首次受近战可反击半伤","weak":"怕远射"}},{"id":3,"name":"坊兵长枪队","role":"长枪","group":"本国","cost":220,"size":"16人","armor":"中","move":1,"hp":840,"weapon":"长缨枪","range":1,"atk":124,"ap":0,"skill":"有友军并肩时截停正面冲锋","weak":"落单失效","alt":{"weapon":"钩枪","range":2,"atk":105,"ap":0,"skill":"隔盾命中后使骑兵停步","weak":"怕破盾"}},{"id":4,"name":"值宿甲士","role":"重步","group":"本国","cost":285,"size":"12人","armor":"重","move":1,"hp":980,"weapon":"铁尺","range":1,"atk":131,"ap":1,"skill":"正后方有友军时免疫击退","weak":"怕绕后","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"京营弩手","role":"步弩","group":"本国","cost":255,"size":"12人","armor":"中","move":1,"hp":615,"weapon":"擘张弩","range":5,"atk":142,"ap":1,"skill":"隔盾射击多造成30点伤害","weak":"怕两翼夹击","alt":{"weapon":"连发弩","range":3,"atk":138,"ap":0,"skill":"首轮分射两敌各七成伤害","weak":"射程较短"}},{"id":7,"name":"城头铳手","role":"火铳","group":"本国","cost":280,"size":"10人","armor":"中","move":1,"hp":605,"weapon":"架铳","range":4,"atk":152,"ap":2,"skill":"首次命中可击退轻甲一步","weak":"怕重骑贴脸","alt":null},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"巡街轻骑","role":"轻骑","group":"本国","cost":215,"size":"8骑","armor":"轻","move":3,"hp":615,"weapon":"直刀","range":1,"atk":117,"ap":0,"skill":"优先追击靠近本方射手的敌军","weak":"怕枪兵拦路","alt":null},{"id":10,"name":"巡边弓骑","role":"弓骑","group":"本国","cost":265,"size":"8骑","armor":"轻","move":3,"hp":595,"weapon":"骑弓","range":4,"atk":115,"ap":0,"skill":"首次被近敌逼近可退一步回射","weak":"需要退路","alt":{"weapon":"缚马箭","range":3,"atk":98,"ap":0,"skill":"首箭可截停骑兵","weak":"对重步乏力"}},{"id":11,"name":"羽林甲骑","role":"重骑","group":"本国","cost":355,"size":"8骑","armor":"重","move":2,"hp":985,"weapon":"重槊","range":1,"atk":168,"ap":1,"skill":"冲锋被截停的敌人加70伤害","weak":"怕两头诱敌","alt":null},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"双盾卫","role":"护卫","group":"特色","cost":300,"size":"12人","armor":"重","move":1,"hp":1050,"weapon":"双面盾","range":1,"atk":112,"ap":0,"skill":"首轮替正后方挡下正面远射","weak":"怕散射石弹","alt":null},{"id":18,"name":"殿前戟士","role":"长戟","group":"特色","cost":275,"size":"12人","armor":"中","move":1,"hp":830,"weapon":"长戟","range":2,"atk":135,"ap":1,"skill":"隔盾出戟时穿甲多一层","weak":"怕贴身","alt":{"weapon":"月牙戟","range":1,"atk":153,"ap":1,"skill":"首次迎击骑兵时将其截停","weak":"怕弓箭"}},{"id":19,"name":"报更鼓手","role":"号令","group":"特色","cost":165,"size":"6人","armor":"轻","move":1,"hp":480,"weapon":"腰鼓","range":0,"atk":0,"ap":0,"skill":"相邻弩手首轮先于敌军射击","weak":"离弩队无用","alt":null},{"id":20,"name":"伏龙弩营","role":"镇军","group":"特色","cost":410,"size":"16人","armor":"中","move":1,"hp":825,"weapon":"蹶张弩","range":6,"atk":193,"ap":2,"skill":"对首个被截停目标追加半伤射击","weak":"怕多路来敌","alt":{"weapon":"排弩","range":4,"atk":163,"ap":1,"skill":"直线穿透第二队造成等额伤害","weak":"怕单排分散"}}],"leaders":[{"name":"高衡","cost":185,"can":[2,4,6,17],"skill":"本队正后方友军首次被逼近时，本队可替它挡下一击","rank":"领袖"},{"name":"顾停云","cost":140,"can":[2,3,17,18],"skill":"本队截停首支经过身旁的敌军","rank":"副帅"},{"name":"江照白","cost":155,"can":[6,7,20],"skill":"本队攻击停步的敌军时穿甲多一层","rank":"副将"},{"name":"宋摘月","cost":150,"can":[9,10,11],"skill":"本队在敌方前军溃败后优先沿空路突袭后排","rank":"副将"}],"dets":[{"name":"禁卫军","promote":18,"skill":"盾后步兵首次命中时，前盾恢复90点耐久。","plan":"盾戟占中，翼侧改配月牙戟防骑。若对方有穿列火炮，盾与戟要分组错开。","grid":[{"id":18,"alt":true,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"顾停云","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":18,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"高衡","chief":true},{"id":18,"alt":false,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},null,{"id":4,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},null],"count":19,"total":5000},{"name":"神机军","promote":6,"skill":"每列首次截停敌人时，本列弩手可向它补一次半伤射击。","plan":"长枪封住正面，鼓手催弩抢射。对方不用骑兵时，顾停云仍可拦人触发齐射。","grid":[{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"顾停云","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":6,"alt":true,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"江照白","chief":true},{"id":6,"alt":false,"leader":"","chief":false},{"id":6,"alt":true,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":1,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},null],"count":20,"total":5000},{"name":"巡边军","promote":10,"skill":"每队弓骑首次退到盾兵身旁时，立刻向追兵补一箭。","plan":"中军盾弩不动，两翼弓骑引敌回撤。塞满后排会堵死自己人的退路。","grid":[{"id":10,"alt":false,"leader":"","chief":false},{"id":10,"alt":true,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"高衡","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":10,"alt":true,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false},null,{"id":2,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"江照白","chief":true},{"id":6,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},null,null,{"id":10,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"宋摘月","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":11,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},null],"count":17,"total":5000}]},{"name":"苍梧","color":"176653","trait":"藏锋","effect":"部署在后排两角的队伍保持隐蔽，直到首次出手或被斥候发现。","theme":"两处隐蔽位置，该藏猎手、弩车还是一队骑兵？","units":[{"id":1,"name":"乡勇","role":"民兵","group":"通用","cost":130,"size":"20人","armor":"轻","move":1,"hp":680,"weapon":"短矛","range":1,"atk":94,"ap":0,"skill":"首轮多走一格","weak":"怕重骑突入","alt":null},{"id":2,"name":"溪口刀盾手","role":"刀盾","group":"本国","cost":185,"size":"14人","armor":"中","move":2,"hp":740,"weapon":"藤盾刀","range":1,"atk":109,"ap":0,"skill":"移动中首轮受到箭伤减半","weak":"怕火铳","alt":{"weapon":"砍藤刀","range":1,"atk":130,"ap":0,"skill":"首次近战可破除拒马","weak":"怕守军拦截"}},{"id":3,"name":"山道叉兵","role":"长枪","group":"本国","cost":200,"size":"14人","armor":"中","move":1,"hp":765,"weapon":"长猎叉","range":1,"atk":115,"ap":0,"skill":"正面迎击可截停骑兵","weak":"怕侧袭","alt":{"weapon":"投叉","range":2,"atk":113,"ap":1,"skill":"首击拖慢骑兵一轮","weak":"拦不住冲锋"}},{"id":4,"name":"寨门甲兵","role":"重步","group":"本国","cost":280,"size":"12人","armor":"重","move":1,"hp":930,"weapon":"山斧","range":1,"atk":146,"ap":1,"skill":"邻军首次后撤时可填补空位","weak":"难追快骑","alt":null},{"id":5,"name":"弓手","role":"步弓","group":"通用","cost":190,"size":"12人","armor":"轻","move":1,"hp":520,"weapon":"长弓","range":5,"atk":112,"ap":0,"skill":"可越过友军射击","weak":"难穿重甲","alt":{"weapon":"短弓","range":3,"atk":135,"ap":0,"skill":"移动后仍可射击","weak":"怕长弓压制"}},{"id":6,"name":"林寨弩手","role":"步弩","group":"本国","cost":225,"size":"10人","armor":"轻","move":2,"hp":515,"weapon":"竹弩","range":4,"atk":123,"ap":1,"skill":"从隐蔽中开火加60伤害","weak":"正面射击弱","alt":null},{"id":7,"name":"猎营铳手","role":"火铳","group":"本国","cost":250,"size":"8人","armor":"轻","move":1,"hp":520,"weapon":"猎铳","range":3,"atk":152,"ap":2,"skill":"优先射击骑兵与战象","weak":"怕远射消耗","alt":null},{"id":8,"name":"标枪兵","role":"投兵","group":"通用","cost":175,"size":"10人","armor":"轻","move":2,"hp":540,"weapon":"铁标枪","range":2,"atk":124,"ap":1,"skill":"首击忽略盾牌减伤","weak":"射程短","alt":null},{"id":9,"name":"渡溪轻骑","role":"轻骑","group":"本国","cost":215,"size":"8骑","armor":"轻","move":3,"hp":585,"weapon":"弯刀","range":1,"atk":125,"ap":0,"skill":"侧击时可绕过拒马","weak":"怕长枪截停","alt":{"weapon":"短投矛","range":2,"atk":112,"ap":1,"skill":"投出首矛后退一格","weak":"怕退路被堵"}},{"id":10,"name":"山路弓骑","role":"弓骑","group":"本国","cost":275,"size":"8骑","armor":"轻","move":3,"hp":605,"weapon":"短弓","range":3,"atk":118,"ap":1,"skill":"敌军贴身前首次自动后撤射击","weak":"怕被包围","alt":null},{"id":11,"name":"寨兵甲骑","role":"重骑","group":"本国","cost":320,"size":"7骑","armor":"重","move":2,"hp":890,"weapon":"木柄槊","range":1,"atk":155,"ap":1,"skill":"冲锋被减速的目标加60伤害","weak":"需要先手牵制","alt":null},{"id":12,"name":"斥候","role":"侦察","group":"通用","cost":145,"size":"6人","armor":"轻","move":2,"hp":460,"weapon":"猎弓","range":3,"atk":82,"ap":0,"skill":"两格内敌军失去隐蔽","weak":"怕被缠住","alt":null},{"id":13,"name":"床弩","role":"直射","group":"通用","cost":330,"size":"1具6人","armor":"中","move":1,"hp":670,"weapon":"长铁矢","range":6,"atk":190,"ap":2,"skill":"同线穿透后队造成半伤","weak":"射线怕挡","alt":{"weapon":"散矢匣","range":4,"atk":146,"ap":0,"skill":"左右相邻两敌各受半伤","weak":"怕敌军分散"}},{"id":14,"name":"抛石机","role":"抛射","group":"通用","cost":365,"size":"1具8人","armor":"中","move":1,"hp":720,"weapon":"石弹","range":7,"atk":162,"ap":1,"skill":"越阵抛射，邻敌受半伤","weak":"三格内禁射","alt":null},{"id":15,"name":"工兵","role":"工事","group":"通用","cost":165,"size":"8人","armor":"轻","move":1,"hp":560,"weapon":"手斧","range":1,"atk":80,"ap":1,"skill":"开战在本格立拒马截停敌骑","weak":"挡不住远射","alt":null},{"id":16,"name":"军医","role":"救护","group":"通用","cost":205,"size":"5人","armor":"轻","move":1,"hp":450,"weapon":"药箱","range":0,"atk":0,"ap":0,"skill":"每轮医治两格内伤最重者90点","weak":"怕轻骑绕后","alt":null},{"id":17,"name":"藤牌兵","role":"护卫","group":"特色","cost":205,"size":"16人","armor":"中","move":2,"hp":815,"weapon":"藤牌刀","range":1,"atk":112,"ap":0,"skill":"与相邻轻兵一同前进时挡首箭","weak":"怕铳手","alt":{"weapon":"卷网","range":2,"atk":92,"ap":0,"skill":"首击使敌人停步一轮","weak":"怕远射消耗"}},{"id":18,"name":"吹箭手","role":"伏射","group":"特色","cost":230,"size":"8人","armor":"轻","move":2,"hp":490,"weapon":"药镖","range":3,"atk":86,"ap":0,"skill":"命中后两轮各追加35点毒伤","weak":"怕首轮被冲","alt":null},{"id":19,"name":"山林猎手","role":"游射","group":"特色","cost":255,"size":"10人","armor":"轻","move":2,"hp":565,"weapon":"猎弓","range":4,"atk":128,"ap":1,"skill":"侧面射击提高三成伤害","weak":"怕堵路","alt":{"weapon":"套索","range":2,"atk":105,"ap":0,"skill":"首击将轻甲拉近一格并截停","weak":"怕重甲"}},{"id":20,"name":"战象队","role":"镇军","group":"特色","cost":465,"size":"2象6人","armor":"重","move":2,"hp":1280,"weapon":"撞木","range":1,"atk":208,"ap":1,"skill":"首次撞击步兵将其击退一格","weak":"怕长枪","alt":{"weapon":"象背弓座","range":4,"atk":165,"ap":1,"skill":"可越过友军移动射击","weak":"怕火铳集火"}}],"leaders":[{"name":"高骞","cost":185,"can":[9,10,17,19,20],"skill":"本队首次跌至半血时后撤一步并重新隐蔽至下次出手","rank":"领袖"},{"name":"霍乘舟","cost":145,"can":[2,3,4,17],"skill":"本队迎击骑兵时横扫一支相邻敌人造成半伤","rank":"副帅"},{"name":"林汀兰","cost":130,"can":[5,16,18,19],"skill":"本队首次现身时为自己和相邻伤兵各回复90点","rank":"副将"},{"name":"孟逐鲸","cost":160,"can":[3,9,19,20],"skill":"本队首击骑兵或战象时令其停步一轮","rank":"副将"}],"dets":[{"name":"伏兵营","promote":19,"skill":"每队从隐蔽中首次出手时，本击穿甲增加两层。","plan":"两角藏猎手或床弩，中间用套索拉人。对面斥候先到，穿甲伏击就落空。","grid":[{"id":9,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":4,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":19,"alt":true,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":19,"alt":true,"leader":"","chief":false},{"id":19,"alt":false,"leader":"孟逐鲸","chief":false},{"id":10,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"高骞","chief":true}],"count":21,"total":5000},{"name":"藤牌营","promote":17,"skill":"每队轻兵首次后撤至盾兵身旁时，可隐蔽到下一次出手。","plan":"藤牌在前接箭，吹箭手跟进。把后撤路线留给弓骑，别让象队堵住退路。","grid":[{"id":10,"alt":false,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":3,"alt":false,"leader":"霍乘舟","chief":true},{"id":17,"alt":true,"leader":"","chief":false},{"id":17,"alt":false,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false},{"id":9,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"林汀兰","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":20,"alt":true,"leader":"","chief":false},{"id":18,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":12,"alt":false,"leader":"","chief":false},{"id":2,"alt":false,"leader":"","chief":false}],"count":21,"total":5000},{"name":"走马营","promote":9,"skill":"最外两列起步的骑兵首次侧击时，可使目标一轮内无法转向。","plan":"两翼轻骑穿插，投矛骑引开枪阵，象队跟进。敌人两翼有长枪时先派弩手清路。","grid":[{"id":9,"alt":false,"leader":"高骞","chief":true},{"id":9,"alt":true,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":20,"alt":false,"leader":"","chief":false},{"id":3,"alt":false,"leader":"","chief":false},{"id":9,"alt":true,"leader":"","chief":false},{"id":9,"alt":false,"leader":"孟逐鲸","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":7,"alt":false,"leader":"","chief":false},{"id":17,"alt":true,"leader":"","chief":false},{"id":6,"alt":false,"leader":"","chief":false},{"id":9,"alt":false,"leader":"","chief":false},{"id":10,"alt":false,"leader":"","chief":false},{"id":19,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},{"id":16,"alt":false,"leader":"","chief":false},{"id":5,"alt":false,"leader":"","chief":false},null,{"id":10,"alt":false,"leader":"","chief":false}],"count":20,"total":5000}]}]};
+const $=s=>document.getElementById(s), F=DATA.factions, cp=o=>JSON.parse(JSON.stringify(o)), all=()=>Array(21).fill(null);
+const rosters=F.map(x=>({grid:cp(x.dets[0].grid),det:0,sel:x.dets[0].grid.findIndex(v=>v&&v.chief),history:[]}));
+let fi=0,mode='',isEditing=false,filterLeader='',side=-1,freeCountry=0;
+const GUARD=[{"faction":"晋阳","title":"两翼留人","chief":"王岳","chief_unit":"郡兵","chief_pos":"前4","chief_cost":210,"can":[1,2,3],"budget":1500,"total":1485,"count":7,"units":{"关口枪兵":2,"郡兵":1,"乡勇":2,"弓手":2},"plan":"王岳带郡兵站在两队关口枪兵中间。乡勇分在两翼，弓手隔阵支援。两侧各只有一队接应。","swap":"中2的乡勇换成斥候，军费变为1500分。左翼能提前看清动静，近身少了一队持矛的乡勇。","swap_pos":8,"swap_id":12,"swap_total":1500,"rows":[["空","空","关口枪兵·拒马枪","郡兵·环刀盾（王岳）","关口枪兵·拒马枪","空","空"],["空","乡勇·短矛","空","空","空","乡勇·短矛","空"],["空","空","弓手·长弓","空","弓手·长弓","空","空"]],"grid":[null,null,{"id":3,"alt":false,"chief":false,"leader":""},{"id":2,"alt":false,"chief":true,"leader":"王岳"},{"id":3,"alt":false,"chief":false,"leader":""},null,null,null,{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,{"id":5,"alt":false,"chief":false,"leader":""},null,{"id":5,"alt":false,"chief":false,"leader":""},null,null],"code":"SG1-0-000009060900000001000000010000000H000H0000","swap_dest":8},{"faction":"临津","title":"渡口收网","chief":"刘济","chief_unit":"渡口枪手","chief_pos":"前4","chief_cost":185,"can":[1,2,3],"budget":1500,"total":1420,"count":7,"units":{"护税刀手":1,"渡口枪手":1,"乡勇":1,"标枪兵":2,"斥候":1,"弓手":1},"plan":"刘济带渡口枪手用长船钩拉近轻甲来敌，左右两队标枪兵接应。遇到重装步兵，船钩拉不动。","swap":"前5的乡勇换成军医，军费变为1495分。把军医调到后排第五格，可救治中路伤员，右路少了一道拦阻。","swap_pos":4,"swap_id":16,"swap_total":1495,"rows":[["空","空","护税刀手·短柄船斧","渡口枪手·长船钩（刘济）","乡勇·短矛","空","空"],["空","空","标枪兵·铁标枪","空","标枪兵·铁标枪","空","斥候·猎弓"],["空","空","空","弓手·长弓","空","空","空"]],"grid":[null,null,{"id":2,"alt":true,"chief":false,"leader":""},{"id":3,"alt":true,"chief":true,"leader":"刘济"},{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,null,{"id":8,"alt":false,"chief":false,"leader":""},null,{"id":8,"alt":false,"chief":false,"leader":""},null,{"id":12,"alt":false,"chief":false,"leader":""},null,null,null,{"id":5,"alt":false,"chief":false,"leader":""},null,null,null],"code":"SG1-1-0000070C01000000000T000T00190000000H000000","swap_dest":18},{"faction":"玄丘","title":"北门接防","chief":"贾朔","chief_unit":"乡兵长枪队","chief_pos":"前4","chief_cost":195,"can":[1,2,3],"budget":1500,"total":1500,"count":8,"units":{"乡社盾兵":2,"乡兵长枪队":1,"乡勇":3,"弓手":2},"plan":"贾朔领乡兵长枪队守中。两队乡社盾兵挨过第一击，身后的乡勇能上前接替。两翼都缺人。","swap":"后5的弓手换成标枪兵，军费变为1485分。把标枪兵调到中排第六格，可以从侧面破盾，远射少了一队。","swap_pos":18,"swap_id":8,"swap_total":1485,"rows":[["空","空","乡社盾兵·团盾","乡兵长枪队·木柄长枪（贾朔）","乡社盾兵·团盾","空","空"],["空","空","乡勇·短矛","乡勇·短矛","乡勇·短矛","空","空"],["空","空","弓手·长弓","空","弓手·长弓","空","空"]],"grid":[null,null,{"id":2,"alt":false,"chief":false,"leader":""},{"id":3,"alt":false,"chief":true,"leader":"贾朔"},{"id":2,"alt":false,"chief":false,"leader":""},null,null,null,null,{"id":1,"alt":false,"chief":false,"leader":""},{"id":1,"alt":false,"chief":false,"leader":""},{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,null,{"id":5,"alt":false,"chief":false,"leader":""},null,{"id":5,"alt":false,"chief":false,"leader":""},null,null],"code":"SG1-2-0000050A0500000000010101000000000H000H0000","swap_dest":12},{"faction":"铎城","title":"护住闸口","chief":"于砺","chief_unit":"工兵","chief_pos":"中4","chief_cost":190,"can":[1,2,3,15],"budget":1500,"total":1470,"count":7,"units":{"炉工盾兵":2,"工兵":2,"乡勇":1,"弓手":2},"plan":"于砺和工兵守在第二排，前面另有一队工兵。两队炉工盾兵护着弓手，只有右侧留了乡勇。","swap":"中6的乡勇换成斥候，军费变为1485分。斥候跑得更快，适合绕到边路探路，近身时却撑不久。","swap_pos":12,"swap_id":12,"swap_total":1485,"rows":[["空","空","炉工盾兵·铁皮盾","工兵·手斧","炉工盾兵·铁皮盾","空","空"],["空","空","空","工兵·手斧（于砺）","空","乡勇·短矛","空"],["空","空","弓手·长弓","空","弓手·长弓","空","空"]],"grid":[null,null,{"id":2,"alt":false,"chief":false,"leader":""},{"id":15,"alt":false,"chief":false,"leader":""},{"id":2,"alt":false,"chief":false,"leader":""},null,null,null,null,null,{"id":15,"alt":false,"chief":true,"leader":"于砺"},null,{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,{"id":5,"alt":false,"chief":false,"leader":""},null,{"id":5,"alt":false,"chief":false,"leader":""},null,null],"code":"SG1-3-0000051L0500000000001M00010000000H000H0000","swap_dest":12},{"faction":"上京","title":"两列守桥","chief":"高衡","chief_unit":"城门盾卒","chief_pos":"前3","chief_cost":185,"can":[1,2,3],"budget":1500,"total":1435,"count":6,"units":{"城门盾卒":2,"坊兵长枪队":2,"弓手":2},"plan":"高衡带城门盾卒，盾后各立一队钩枪和弓手。两列分别照看桥的两头，中央空着，容易被钻进来。","swap":"后5的弓手换成军医，军费变为1450分。右列多了救护，左列弓手要独自照顾两路。","swap_pos":18,"swap_id":16,"swap_total":1450,"rows":[["空","空","城门盾卒·门盾（高衡）","空","城门盾卒·门盾","空","空"],["空","空","坊兵长枪队·钩枪","空","坊兵长枪队·钩枪","空","空"],["空","空","弓手·长弓","空","弓手·长弓","空","空"]],"grid":[null,null,{"id":2,"alt":false,"chief":true,"leader":"高衡"},null,{"id":2,"alt":false,"chief":false,"leader":""},null,null,null,null,{"id":3,"alt":true,"chief":false,"leader":""},null,{"id":3,"alt":true,"chief":false,"leader":""},null,null,null,null,{"id":5,"alt":false,"chief":false,"leader":""},null,{"id":5,"alt":false,"chief":false,"leader":""},null,null],"code":"SG1-4-0000060005000000000B000B000000000H000H0000","swap_dest":18},{"faction":"苍梧","title":"沿岸巡哨","chief":"高骞","chief_unit":"斥候","chief_pos":"中1","chief_cost":185,"can":[1,2,3,12],"budget":1500,"total":1455,"count":8,"units":{"溪口刀盾手":2,"斥候":2,"标枪兵":2,"乡勇":2},"plan":"高骞带斥候走左翼，与右翼遥相呼应。两队标枪兵紧跟溪口刀盾手，中间留得很宽。","swap":"后2的乡勇换成标枪兵，军费变为1500分。移到中排第三格，左翼多一次近距离投枪，身后也少了一队接应。","swap_pos":15,"swap_id":8,"swap_total":1500,"rows":[["空","溪口刀盾手·藤盾刀","空","空","空","溪口刀盾手·藤盾刀","空"],["斥候·猎弓（高骞）","标枪兵·铁标枪","空","空","空","标枪兵·铁标枪","斥候·猎弓"],["空","乡勇·短矛","空","空","空","乡勇·短矛","空"]],"grid":[null,{"id":2,"alt":false,"chief":false,"leader":""},null,null,null,{"id":2,"alt":false,"chief":false,"leader":""},null,{"id":12,"alt":false,"chief":true,"leader":"高骞"},{"id":8,"alt":false,"chief":false,"leader":""},null,null,null,{"id":8,"alt":false,"chief":false,"leader":""},{"id":12,"alt":false,"chief":false,"leader":""},null,{"id":1,"alt":false,"chief":false,"leader":""},null,null,null,{"id":1,"alt":false,"chief":false,"leader":""},null],"code":"SG1-5-000500000005001A0T0000000T1900010000000100","swap_dest":9}],START=[1500,5000],funds=[...START],validIds=[1,2,3,5,8,12,15,16];
+let early=true,remembered=[{fi:0,side:-1},{fi:0,side:-1}];
+const guardData=F.map((t,i)=>{
+ const p=GUARD[i],copy=cp(t),leader=copy.leaders[0];
+ leader.can=[...p.can];leader.rank='临时领队';leader.skill='随队守关，暂不启用会战本领。';
+ const units=copy.units.filter(x=>validIds.includes(x.id));
+ for(const u of units)if(u.alt&&u.alt.skill.includes('铳手'))u.alt=null;
+ return {...copy,leaders:[leader],units,dets:[],trait:'',effect:'',theme:''}
+});
+const guardStates=GUARD.map(p=>({grid:cp(p.grid),sel:p.grid.findIndex(g=>g?.chief),det:0,history:[]}));
+const period=()=>early?0:1,cap=()=>funds[period()],plainNumber=n=>n.toLocaleString('zh-CN');
+const LS=()=>early?'liuguozhi-guard-v1':'liuguozhi-battle-v1';
+function changePeriod(i){
+ if(i===period())return;
+ remembered[period()]={fi,side};
+ early=!i;fi=remembered[i].fi;side=remembered[i].side;
+ $('budget').value=cap();$('fundWarning').hidden=true;
+ reset()
+}
+function renderPeriod(){
+ $('periods').innerHTML=['旧朝末年 · 守关','六国并立 · 会战'].map((v,i)=>`<button data-do="period" data-id="${i}" ${press(period()===i)}>${v}</button>`).join('');
+ if(document.activeElement!==$('budget'))$('budget').value=cap();
+ $('budgetReset').textContent='恢复 '+plainNumber(START[period()]);
+ $('guard-intro').hidden=!early;$('late-intro').hidden=early;
+ document.querySelector('.gate').hidden=early; $('specialLegend').hidden=early;$('extraLegend').hidden=early;
+ if(!early)return;
+ const p=GUARD[fi];
+ $('guard-intro').innerHTML=`<b>${p.faction} · ${p.title}</b><span class="strap">${p.chief}临时带队，限用八种基础兵。军规、军制和将领战法暂未启用。</span><small>建议军费 1,500 分，可调整。21 格均可用。</small><button data-do="demo">载入示例</button>`
+}
+$('budget').addEventListener('input',e=>{
+ const n=e.target.valueAsNumber;
+ const valid=Number.isSafeInteger(n)&&n>0;
+ $('fundWarning').hidden=valid;
+ if(valid){funds[period()]=n;render()}
+});
+$('budget').addEventListener('blur',()=>{$('budget').value=cap();$('fundWarning').hidden=true});
+function guardNotes(){
+ const p=GUARD[fi];
+ $('demo').innerHTML=`<strong>${p.title} · 原阵 ${p.count} 队 · ${p.total} 分</strong>${p.plan}<p><b>试换一队</b>　${p.swap}</p><button data-do="alternate">载入换兵示例 · ${p.swap_total} 分</button>`
+}
+function guardCode(){
+ return 'SG1-'+fi+'-'+grid().map(x=>!x?'00':((x.id-1)*4+1+2*Number(x.alt)+Number(x.chief)).toString(36).padStart(2,'0')).join('').toUpperCase()
+}
+function decodeGuard(raw){
+ const m=String(raw).trim().toUpperCase().replace(/\s/g,'').match(/^SG1-([0-5])-([0-9A-Z]{42})$/);
+ if(!m)return;
+ const f=Number(m[1]),g=[],chiefInfo=guardData[f].leaders[0],counts={};
+ let chief=-1;
+ for(const pair of m[2].match(/../g)){
+  const n=parseInt(pair,36)-1;
+  if(n<0){g.push(null);continue}
+  const id=Math.floor(n/4)+1,alt=n%4>=2,isChief=n%2===1,u=guardData[f].units.find(x=>x.id===id);
+  if(!u||(alt&&!u.alt)||isChief&&(chief!==-1||!chiefInfo.can.includes(id)))return;
+  counts[id]=(counts[id]||0)+1;
+  if(counts[id]>([1,2,3,5].includes(id)?6:3))return;
+  if(isChief)chief=g.length;
+  g.push({id,alt,leader:isChief?chiefInfo.name:'',chief:isChief})
+ }
+ if(chief===-1)return;
+ return {f,g,chief,d:0}
+}
+function periodRules(){
+ const p=GUARD[fi],l=team().leaders[0];
+ openPanel('旧朝末年 · 守关',`<h3>建议 1,500 分　当前 ${plainNumber(cap())} 分</h3>
+ <ol><li>军费供试算，按时期分别调整。战场 11 行 × 7 列，己方 3 排 × 7 列全部可摆。六处守关军表各自保留。</li>
+ <li>守关只选乡勇、当地刀盾与长枪、弓手、标枪兵、斥候、工兵、军医。乡勇、刀盾、长枪、弓手各限 6 队，其余各限 3 队，换装共用上限。</li>
+ <li>守关时只有 ${l.name} 能带这支队伍。选一队${l.can.map(id=>U(id).name).join('、')}，在兵牌里任命。必须有且只有一名领队，兵将同格计费。领队仍按 ${l.cost} 分试算。</li>
+ <li>只看兵种和武器。军制、军规、领队的会战技能及主将保命效果均未启用。兵牌中的反骑等本领仍供查阅。</li>
+ <li>可先换兵、换位再补领队。点「载入示例」或「载入换兵示例」会替换本国守关阵容，可撤销。</li>
+ <li>守关使用 SG1 阵码，会战使用 LG1 阵码。两者分别读取，军费上限不会写入阵码。关掉页面前请保存阵容。</li>
+ <li>${DATA.rules[4]}</li><li>${DATA.rules[5]}</li></ol><p>仅供试排，战斗尚未实装。</p>`)
+}
+const team=()=>early?guardData[fi]:F[fi], S=()=>early?guardStates[fi]:side<0?rosters[fi]:gateDrafts[side], grid=()=>S().grid, det=()=>early?{...GUARD[fi],name:'守关'}:team().dets[S().det], active=()=>grid()[S().sel], U=id=>team().units.find(x=>x.id===id), L=name=>team().leaders.find(l=>l.name===name), ammo=(u,alt)=>alt?u.alt:u;
+const coord=i=>'前中后'[Math.floor(i/7)]+'排第'+(i%7+1)+'格', qty=id=>grid().filter(v=>v?.id===id).length, idx=name=>grid().findIndex(v=>v?.leader===name), limit=id=>id===20?1:[1,2,3,5,det().promote].includes(id)?6:3;
+const actions={};
+const gatePlans=[{"title":"裴照夜 · 关外","faction":"晋阳","chief":"裴照夜","chief_cost":165,"det":"骑军","total":5000,"count":18,"code":"LG1-00-5R5L1500155L5VA13D5100513DA14H9H8D005V9H4H","guide":"裴照夜领并州重骑靠左翼，五队重骑护住两侧，第四列从头到尾空给挑粮人。中路若被冲开，最近的枪兵得横移。","equip":"前排第一格的并州重骑换铁骨朵，基础伤害从166降到145，穿甲从1升到2。对重甲的基础伤害由116升至123。放弃冲锋额外80点伤害，换取贴身第二轮起多打40点。","move":"前排第二格的重骑移到前排第四格，可以堵住中路，也会占去粮路。裴照夜身旁少了一队能冲锋的重骑。"},{"title":"沈砺川 · 关内","faction":"晋阳","chief":"沈砺川","chief_cost":140,"det":"射声军","total":5000,"count":20,"code":"LG1-02-150L1P1W1P0L159R2T9H9H9H2T9R7T9H298D290L00","guide":"沈砺川带北门甲士守在前排正中，替正后方的赤羽射手分担一半首次伤害。六队赤羽射手隔阵支援，后排右角留给侧门。全军无骑，难追绕行的快兵。","equip":"中排第四格的赤羽射手换鸣镝，射程仍为5，伤害从148降到119，穿甲从1降到0，对重甲的基础伤害由104降至65。首个目标本轮受到的射击伤害增加25%。","move":"把中排第四格的赤羽射手与后排第四格的军医换位。沈砺川改护军医，射手后退一格，最远能射到的位置也退了一格。"}];
+function gateStart(id){
+ const r=decodeLate(gatePlans[id].code);
+ return {grid:r.g,det:r.d,sel:r.chief,history:[]}
+}
+const gateDrafts=gatePlans.map((p,i)=>gateStart(i));
+function paintGate(){
+ $('switcher').innerHTML=['自由编军', ...gatePlans.map(p=>p.title)].map((title,i)=>`<button data-do="gate" data-id="${i-1}" ${press(side===i-1)}>${title}</button>`).join('');
+ const plain=side<0, fresh=plain||encode()===gatePlans[side].code;
+ $('gate-note').textContent=plain?'两张假想军表各自试排，不计入小说正史。':(fresh?'假想军表':'已调整')+' · '+(side===0?'两翼护粮，中间留路。':'甲士守中，射手在后。');
+ $('restoreGate').hidden=plain;
+ $('restoreGate').disabled=fresh
+}
+function paintNotes(){
+ const code=encode(),exact=gatePlans.find(v=>v.code===code);
+ if(!exact&&side<0)return;
+ const v=exact||gatePlans[side];
+ $('demo').innerHTML=`<strong>${v.title} · ${exact?'原阵':'原阵参考'}</strong> ${v.guide}<details><summary>试试换装与调位</summary><p><b>换装</b>${v.equip}</p><p><b>调位</b>${v.move}</p></details>`
+}
+
+const trials=[
+ ['LG1-00-5N150L8X0L155LA15V29AQ2915A1004H1P8D014H00','裴照夜在左翼领骑，王岳居中。并州重骑分持骑槊和铁骨朵，兼顾首冲和缠斗。'],
+ ['LG1-01-1P150L9701154H4H1529AM295V0L00A1618DA15V00','裴照夜任主将，后排重骑都用铁骨朵。前排陷阵斧兵用钩斧拉近来敌，给身后的王岳创造补击机会。'],
+ ['LG1-02-5V1F0L1P8X1F1F4H5N2J2J0L5L4H00A1AQ8D01A100','关口枪兵换短矛束，弓手换短弓，边走边打。王岳率槊骑压后，等前排接敌再冲击。']
+];
+const money=v=>v?U(v.id).cost+(L(v.leader)?.cost||0):0,total=()=>grid().reduce((s,v)=>s+money(v),0), press=b=>`aria-pressed="${b}" class="${b?'active':''}"`;
+function snapshot(){
+ const s=S();
+ s.history.push({grid:cp(s.grid),det:s.det,sel:s.sel});
+ if(s.history.length>60)s.history.shift()
+}
+function assignLeader(){
+ const current=grid().find(v=>v?.chief&&v.leader);
+ if(!current){const next=grid().find(v=>v?.leader);if(next)next.chief=true}
+}
+function issues(){
+ const errs=[];
+ if(!grid().some(Boolean))errs.push('请至少编入一队');
+ if(!grid().some(v=>v?.leader))errs.push(early?'请让'+team().leaders[0].name+'带一队'+U(GUARD[fi].grid[GUARD[fi].grid.findIndex(x=>x?.chief)].id).name+'或其他适配兵种':'请选择一位将领带队');
+ else if(grid().filter(v=>v?.chief).length!==1)errs.push('需指定一位主将');
+ for(const l of team().leaders){
+ const joined=grid().filter(v=>v?.leader===l.name);
+ if(joined.length>1)errs.push(l.name+'重复带队');
+ if(joined.some(v=>!l.can.includes(v.id)))errs.push(l.name+'与部队不匹配')
+ }
+ for(const u of team().units)if(qty(u.id)>limit(u.id))errs.push(`${u.name}超出${qty(u.id)-limit(u.id)}队`);
+ return errs
+}
+function render(){
+ const t=team(), d=det(), s=S(), a=active(), p=total(), errs=issues(), ok=p<=cap()&&!errs.length;
+ document.documentElement.style.setProperty('--color','#'+t.color);
+ renderPeriod(); if(!early)paintGate();
+ $('country').innerHTML=F.map((x,i)=>`<button data-do="country" data-id="${i}" ${press(i===fi)}><b class="serif">${x.name}</b><small>${x.leaders[0].name}</small></button>`).join('');
+ $('trait').innerHTML=`<b>${t.name} · ${t.trait}</b>${t.effect}`;
+ $('dets').innerHTML=t.dets.map((v,i)=>`<button data-do="det" data-id="${i}" ${press(s.det===i)}><b>${v.name}</b><small>${U(v.promote).name}限 6 队</small></button>`).join('');
+ $('detdetail').innerHTML=`<div>${d.skill}</div><button data-do="demo" title="将当前阵容换成此军制的示例">载入示例</button>`;
+ $('status').innerHTML=`<div class="pair"><span>军费<strong>${p.toLocaleString('zh-CN')}</strong>/ ${plainNumber(cap())}</span><span>${grid().filter(Boolean).length} / 21 队</span><b class="${ok?'good':'invalid'}">${p>cap()?'超支 '+(p-cap()):'余 '+(cap()-p)} 分</b></div><progress value="${Math.min(p,cap())}" max="${cap()}" aria-label="军费"></progress><div class="warning" id="err">${errs.join('，')}</div>`;
+ const tiles=['<span></span>',...[1,2,3,4,5,6,7].map(n=>`<span>${n}</span>`)];
+ grid().forEach((v,i)=>{
+ if(i%7===0)tiles.push(`<b>${'前中后'[i/7]}</b>`);
+ const u=v&&U(v.id), tag=v?(v.chief?'chief led':v.leader?'led':u.group==='特色'?'special':''):'empty';
+ const title=coord(i)+' '+(v?u.name+' '+ammo(u,v.alt).weapon+' '+(v.chief?'主将 ':'')+v.leader+' '+money(v)+' 分':'空位');
+ tiles.push(`<button class="tile ${tag} ${s.sel===i?'sel':''} ${u&&qty(u.id)>limit(u.id)?'error':''}" data-do="cell" data-id="${i}" aria-pressed="${s.sel===i}" title="${title}" aria-label="${title}">${v?`<span>${u.name}</span><small>${v.alt?'<em>◆</em>':''}${v.leader||u.cost}</small>`:'＋'}</button>`)
+ });
+ $('board').classList.toggle('armed',!!mode);
+ $('board').innerHTML=tiles.join('');
+ $('tools').innerHTML=`<button class="action" data-do="choose">${a?'换兵':'选兵'}</button><button data-do="swap" ${press(mode==='swap')} ${a?'':'disabled'}>${mode==='swap'?'取消':'换位'}</button><button data-do="clone" ${press(mode==='clone')} ${a?'':'disabled'}>${mode==='clone'?'取消':'复制'}</button><button data-do="drop" ${a?'':'disabled'}>撤下</button><button data-do="clear" ${grid().some(Boolean)?'':'disabled'}>清空</button><button data-do="undo" ${s.history.length?'':'disabled'}>撤销</button>`;
+ $('tip').innerHTML=mode?`<strong>${mode==='swap'?'点另一格交换位置':'点空格复制兵种和武器，将领留在原队'}</strong>`:`<span>${early?'点格换兵，切换时期保留当前阵容。':'点格查看兵牌。切换军制可保留阵容。'}</span><button data-do="jump" class="jump">兵牌与带队 ↓</button>`;
+ const trial=trials.find(x=>x[0]===encode());
+ $('demo').innerHTML=trial?`<strong>一军三用 · ${d.name}</strong> ${trial[1]}`:`<strong>${d.name}示例 · ${d.total} 分</strong> ${d.plan}`;
+ if(early)guardNotes();else paintNotes();
+ editor()
+}
+function stats(u,w){
+ return '<div class="stats">'+[['移动',u.move],['耐久',u.hp],['护甲',u.armor],['射程',w.range],['伤害',w.atk],['穿甲',w.ap]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')+'</div>'+ (w.atk?'<div class="estimate"><span>伤害试算</span>'+['轻','中','重'].map((a,i)=>`<span>${a}甲 <b>${Math.round(w.atk*(100-15*Math.max(0,i+1-w.ap))/100)}</b></span>`).join('')+'</div>':'<small>本队无攻击。</small>')
+}
+function skill(w){
+ return `<div class="rule"><label>本领</label><div>${w.skill}</div></div><div class="rule weak"><label>短板</label><div>${w.weak}</div></div>`
+}
+const meta=u=>`${u.group} · ${u.role} · ${u.size}　已编 ${qty(u.id)} / ${limit(u.id)} 队`;
+function editor(){
+ const a=active(), u=a&&U(a.id), l=a&&L(a.leader);
+ const top=`<div class="pair"><b id="position">${coord(S().sel)}</b><button data-do="back" class="jump lite">回阵 ↑</button><button data-do="choose" class="lite">${a?'换兵':'选兵'}　›</button></div>`;
+ if(!u){
+ $('editor').innerHTML=top+`<h2>此格待编</h2><p class="guide">选兵后可在这里换装、安排将领。将领随队占一格，军费与士兵相加。</p><div class="tools"><button class="action" data-do="choose">从兵册选兵</button><button data-do="leaders">查将领</button></div>`;
+ return
+ }
+ const w=ammo(u,a.alt), can=team().leaders.filter(v=>v.can.includes(u.id));
+ $('editor').innerHTML=top+`<div class="pair title"><h2>${u.name}</h2><b>${u.cost} 分</b></div><p class="muted meta">${meta(u)}</p>
+ <div class="pair"><h4>武备</h4><small>${u.alt?'二选一 · 同价':'固定装备'}</small></div>
+ ${u.alt?`<div class="weapons"><button data-do="weapon" data-id="0" ${press(!a.alt)}>${u.weapon}</button><button data-do="weapon" data-id="1" ${press(a.alt)}>${u.alt.weapon}</button></div>`:`<b>${u.weapon}</b>`}
+ ${stats(u,w)}${skill(w)}<hr>
+ <div class="pair"><h4><label for="chooseLeader">带队将领</label></h4><button data-do="leaders" class="lite">将领名册　›</button></div>
+ ${can.length?`<select id="chooseLeader"><option value="">无将领</option>${can.map(g=>{
+ const at=idx(g.name),taken=at!==-1&&at!==S().sel;
+ return `<option value="${g.name}" ${taken?'disabled':''} ${a.leader===g.name?'selected':''}>${g.name} · ${g.rank}　+${g.cost} 分${taken?' · 已在'+coord(at):''}</option>`
+ }).join('')}</select>`:'<p class="hint">本队独立行动，无适配将领。</p>'}
+ ${l?(early?`<div class="guideEarly">${l.name}随本队守关。会战带队本领和主将保命效果均未启用。</div>`:`<div class="rule"><label>带队</label><div>${l.skill}</div></div><div id="legendChief">${a.chief?'<b>本队为主将所在队</b>':'<button data-do="chief">任命为主将</button>'}<div>主将所在队首次受到致命一击时保留 1 点耐久。</div></div>`):''}
+ <div id="sum" class="pair"><b>本格军费</b><strong>${u.cost}${l?' ＋ '+l.cost+' ＝ '+money(a):''} 分</strong></div>`;
+ if(can.length)$('chooseLeader').onchange=e=>{
+ snapshot();a.leader=e.target.value;if(!a.leader)a.chief=false;assignLeader();reset()
+ }
+}
+function reset(){mode='';render()}
+Object.assign(actions,{
+ jump:()=>$('editor').scrollIntoView({block:'start'}),back:()=>$('status').scrollIntoView({block:'start'}),
+ period:changePeriod,defaultBudget:()=>{funds[period()]=START[period()];$('budget').value=cap();$('fundWarning').hidden=true;render()},
+ country:i=>{side=-1;fi=i;if(!early)freeCountry=i;reset()},
+ alternate:()=>{if(!early)return;const p=GUARD[fi];snapshot();const g=cp(p.grid);g[p.swap_pos]=null;g[p.swap_dest]={id:p.swap_id,leader:'',chief:false,alt:false};S().grid=g;S().sel=p.swap_dest;reset()},
+ gate:i=>{side=i;fi=i<0?freeCountry:0;reset()},
+ original:()=>{if(side<0)return;snapshot();const d=gateStart(side);const now=S();now.grid=d.grid;now.det=d.det;now.sel=d.sel;reset()},
+ det:i=>{if(i!==S().det){snapshot();S().det=i;reset()}},
+ demo:()=>{snapshot();S().grid=cp(det().grid);S().sel=grid().findIndex(v=>v?.chief);reset()},
+ cell:i=>{const s=S(),a=active();
+ if(i!==s.sel&&mode==='swap'){snapshot();[s.grid[i],s.grid[s.sel]]=[a,s.grid[i]]}
+ else if(i!==s.sel&&mode==='clone'){if(s.grid[i]){$('tip').innerHTML='<strong>此处已有部队。请点空格，或点击「取消」。</strong>';return}snapshot();s.grid[i]={...a,leader:'',chief:false}}
+ s.sel=i;reset()
+ },
+ swap:()=>{mode=mode==='swap'?'':'swap';render()},
+ clone:()=>{mode=mode==='clone'?'':'clone';render()},
+ drop:()=>{snapshot();grid()[S().sel]=null;assignLeader();reset()},
+ clear:()=>{snapshot();S().grid=all();S().sel=0;reset()},
+ undo:()=>{const s=S();if(s.history.length)Object.assign(s,s.history.pop());reset()},
+ weapon:i=>{if(active().alt!==!!i){snapshot();active().alt=!!i;reset()}},
+ chief:()=>{snapshot();grid().forEach(v=>{if(v)v.chief=v===active()});reset()},
+ close:()=>$('panel').close()
+});
+function openPanel(title,body,filters=''){
+ $('dialogtitle').textContent=title;
+ $('dialogmain').innerHTML=body;$('dialogmain').scrollTop=0;$('filters').innerHTML=filters;$('filters').hidden=!filters;
+ if(!$('panel').open)$('panel').showModal()
+}
+function listLeaders(){
+ openPanel(team().name+' · 将领名册',`<div class="aside"><button data-do="book">查看兵册</button><span class="hint">　将领只能带领下列兵种。</span></div>`+team().leaders.map(l=>`<div class="card"><div class="entry"><div><h3>${l.name}</h3>${l.rank} · +${l.cost} 分</div><b>${idx(l.name)>=0?coord(idx(l.name)):'待命'}</b></div><p>${l.skill}</p><div class="hint">${l.can.map(id=>U(id).name).join('、')}</div><button data-do="byLeader" data-id="${team().leaders.indexOf(l)}">查看适配兵种</button></div>`).join(''))
+}
+function after(id){
+ const a=active(),l=L(a?.leader),keep=l&&l.can.includes(id);
+ return {id,leader:keep?l.name:'',alt:a?.id===id?a.alt:false,chief:!!(keep&&a.chief)}
+}
+function showUnits(edit=false,leader=''){
+ isEditing=edit;filterLeader=leader;
+ openPanel(team().name+' · '+(edit?coord(S().sel)+'选兵':'兵册'),'',`<div class="row"><input id="query" placeholder="搜兵种、武器或本领" type="search" aria-label="搜兵种、武器或本领"><select id="group" aria-label="筛选"><option value="">全部</option>${[...new Set(team().units.map(u=>u.group)),'可换装','主力'].map(g=>`<option>${g}</option>`).join('')}</select><button data-do="leaders">查将领</button></div><div id="filtered"></div>`);
+ $('query').oninput=drawUnits;$('group').onchange=drawUnits;drawUnits()
+}
+function drawUnits(){
+ const q=$('query').value.trim(),g=$('group').value;
+ const units=team().units.filter(u=>(!filterLeader||L(filterLeader).can.includes(u.id))&&(!g||g===u.group||g==='可换装'&&u.alt||g==='主力'&&limit(u.id)===6)&&[u.name,u.role,u.weapon,u.skill,u.weak,u.alt?.weapon,u.alt?.skill,u.alt?.weak].join(' ').includes(q));
+ $('filtered').innerHTML=`${filterLeader?`<button data-do="unfilter" class="lite">${filterLeader}带队 ×</button>`:''}${units.length} 种　${isEditing?'换兵时保留适配将领，卸下不适配将领。':'点开兵牌可查武器和数值。'}`;
+ $('dialogmain').innerHTML=units.map(u=>{
+ const cur=active(),next=after(u.id),p=total()+money(next)-money(cur);
+ const can=team().leaders.filter(l=>l.can.includes(u.id)).map(x=>x.name);
+ return `<article class="card"><div class="entry"><div><h3>${u.name}</h3><b>${u.cost} 分</b><div class="muted">${meta(u)}</div><p>${u.weapon}　${u.skill}</p>${u.alt?`<p><strong>可换</strong>　${u.alt.weapon}　${u.alt.skill}</p>`:''}</div>
+ <button class="action" data-do="pick" data-id="${u.id}">${isEditing?cur?'换入':'编入':'选用'}</button></div>
+ ${isEditing?`<div class="hint ${p>cap()?'warning':''}">总计 ${p} 分${p>cap()?' · 超支 '+(p-cap())+' 分':''}${cur?.leader&&!next.leader?' · 卸下'+cur.leader:''}${qty(u.id)+(cur?.id===u.id?0:1)>limit(u.id)?' · 超出同兵种上限':''}</div>`:''}
+ <details><summary>兵牌与适配将领</summary>${[u,u.alt].filter(Boolean).map(w=>`<div class="weapcard"><b>${w.weapon}</b>${stats(u,w)}${skill(w)}</div>`).join('')}<p class="hint">可带队　${can.join('、')||'无'}</p></details></article>`
+ }).join('')||'<p>未找到符合条件的兵种。换一个词试试。</p>';
+ $('dialogmain').scrollTop=0
+}
+Object.assign(actions,{
+ book:()=>showUnits(),choose:()=>showUnits(true),leaders:listLeaders,
+ byLeader:i=>showUnits(true,team().leaders[i].name),unfilter:()=>{filterLeader='';drawUnits()},
+ pick:id=>{snapshot();grid()[S().sel]=after(id);assignLeader();$('panel').close();reset()},
+ rules:()=>early?periodRules():openPanel('六国并立 · 会战',`<h3>建议 5,000 分　当前 ${plainNumber(cap())} 分</h3>
+ <ol>${['选一国和一种军制。战场11行×7列，己方三排各7格。军费为试算值，可调整，守关与会战分别保留。',...DATA.rules.slice(1)].map(x=>`<li>${x}</li>`).join('')}</ol>
+ <h3>${team().name} · ${team().trait}</h3><p>${team().theme}</p><p>${team().effect}</p><hr><h3>如何试排</h3>
+ <ol><li>「裴照夜 · 关外」和「沈砺川 · 关内」是两张晋阳假想军表，不计入小说正史。两边各自保留编辑记录，不会交战。空格用来表示通路，仍可自由放兵。</li><li>点「自由编军」或任意国名回到普通阵容。各国独立保留本次编辑的阵容。点击军制名称保留当前阵容，点击「载入示例」才会替换当前阵容。</li>
+ <li>点一个格子，再点选兵或换兵。在兵牌内切换武器、安排将领。第一位入队的将领自动担任主将，之后可转任。</li>
+ <li>先点一队，再点「换位」和另一格。复制保留武器，将领留在原队。红字提示尚未满足的编军条件。</li>
+ <li>可暂时超出限制进行试排。用「撤销」回退最近调整，关闭页面前用「存取阵容」保存草案或导出阵码。</li></ol>`)
+});
+
+function encode(){
+ if(early)return guardCode();
+ return 'LG1-'+fi+S().det+'-'+grid().map(v=>!v?'00':((v.id-1)*20+1+(v.alt?10:0)+(v.chief?4:0)+(team().leaders.findIndex(l=>l.name===v.leader)+1)).toString(36).padStart(2,'0')).join('').toUpperCase()
+}
+function decode(raw){
+ return early?decodeGuard(raw):decodeLate(raw)
+}
+function decodeLate(raw){
+ const x=String(raw).trim().replace(/\s/g,'').toUpperCase().match(/^LG1-([0-5])([0-2])-([0-9A-Z]{42})$/);
+ if(!x)return;
+ const f=+x[1],d=+x[2],t=F[f],g=[],seen=new Set();let chief=-1;
+ for(const part of x[3].match(/../g)){
+ const value=parseInt(part,36)-1;
+ if(value<0){g.push(null);continue}
+ const id=Math.floor(value/20)+1,u=t.units[id-1],alt=value%20>=10,k=value%10,ls=k>4?k-4:k,l=t.leaders[ls-1];
+ if(!u||(alt&&!u.alt)||k>8||(k>4&&chief!==-1)||(l&&(!l.can.includes(id)||seen.has(l.name))))return;
+ if(k>4)chief=g.length;
+ if(l)seen.add(l.name);
+ g.push({id,alt,chief:k>4,leader:l?.name||''})
+ }
+ if(seen.size&&chief===-1)return;
+ return {f,d,g,chief}
+}
+const escapeText=s=>{const el=document.createElement('span');el.textContent=String(s);return el.innerHTML};
+let saved=[];
+function showSaved(){
+ try{const data=JSON.parse(localStorage.getItem(LS())||'[]');saved=Array.isArray(data)?data.filter(v=>v&&decode(v.code)&&typeof v.label==='string'):[]}catch{saved=[]}
+ const t=team(),d=det(),valid=!early||!!decodeGuard(encode()),disabled=valid?'':'disabled';
+ openPanel('存取阵容',`<h3>${t.name} · ${d.name}　${total()} 分</h3>
+ <p class="hint">${early?'守关阵码以 SG1 开头，军费上限独立设置。':'会战阵码以 LG1 开头，军费上限独立设置。'}在本页导入阵码或载入本机军簿，会替换同一时期、相应国家的自由编军阵容。</p>
+ <label for="share">本阵阵码</label><textarea id="share" readonly spellcheck="false">${valid?encode():'请先满足守关领队及兵种数量要求，再导出阵码。'}</textarea>
+ <div class="row"><button data-do="copy" ${disabled} class="action">复制阵码</button><span id="copyStatus" role="status"></span></div>
+ <hr><label for="loadCode"><b>导入阵码</b></label><textarea id="loadCode" spellcheck="false" placeholder="在这里粘贴 ${early?'SG1':'LG1'}- 开头的阵码" maxlength="500"></textarea>
+ <div class="row"><button data-do="load" class="action">导入并查看</button><span id="codeStatus" class="warning" role="status"></span></div>
+ <section ${early?"hidden":""}><hr><h3>晋阳 · 一军三用</h3><p class="hint">同一份 19 队、5,000 分的名单，试三种军制。点击载入，替换晋阳的自由编军阵容，可撤销。</p>
+ <div class="tools">${trials.map((x,i)=>`<button data-do="trial" data-id="${i}">${F[0].dets[i].name}</button>`).join('')}</div>
+ </section><hr><h3>本机军簿</h3><p class="hint">保存到当前浏览器，仅本机可见。重要阵容请另存阵码。</p>
+ <div class="row"><input id="saveName" aria-label="阵容名称" maxlength="28" placeholder="给这套阵容起名"><button data-do="store" ${disabled}>另存一份</button></div><div class="status" id="storeStatus" role="status"></div><div id="saved"></div>`);
+ drawSaved()
+}
+function drawSaved(){
+ $('saved').innerHTML=saved.map((x,i)=>{
+ const r=decode(x.code),t=F[r.f];
+ return `<div class="pair saved"><div><b>${escapeText(x.label)}</b><small>${t.name} · ${early?'守关':t.dets[r.d].name}</small></div><div class="row noshrink"><button data-do="restore" data-id="${i}">载入</button><button class="lite" data-do="remove" data-id="${i}">删除</button></div></div>`
+ }).join('')
+}
+function persist(arr){
+ try{localStorage.setItem(LS(),JSON.stringify(arr));saved=arr;drawSaved();return true}
+ catch{$('storeStatus').textContent='无法访问本机存储，请复制阵码保存。';return false}
+}
+function importCode(code){
+ const r=decode(code);
+ if(!r){$('codeStatus').textContent=(early?'守关仅接受 SG1 阵码。':'会战仅接受 LG1 阵码。')+'请检查时期、版本及阵容内容。';return}
+ side=-1;fi=r.f;if(!early)freeCountry=fi;snapshot();S().grid=r.g;S().det=r.d;S().sel=Math.max(r.chief,0);$('panel').close();reset();
+}
+Object.assign(actions,{
+ save:showSaved, trial:i=>importCode(trials[i][0]),
+ copy:async()=>{
+ const area=$('share'),status=$('copyStatus');area.focus();area.select();area.setSelectionRange(0,area.value.length);
+ try{await navigator.clipboard.writeText(area.value);status.textContent='已复制阵码。'}
+ catch{let ok=false;try{ok=document.execCommand('copy')}catch{}status.textContent=ok?'已复制阵码。':'请复制选中的阵码。'}
+ },
+ load:()=>importCode($('loadCode').value),
+ store:()=>{
+ const label=$('saveName').value.trim()||(side<0?team().name:gatePlans[side].title)+' · '+det().name+' · '+total()+' 分';
+ if(persist([{code:encode(),label},...saved])){$('storeStatus').textContent='已保存到本机。';$('saveName').value=''}
+ },
+ restore:i=>importCode(saved[i].code),
+ remove:i=>{
+ const btn=$('saved').querySelectorAll('[data-do="remove"]')[i];
+ if(btn.textContent==='删除'){btn.textContent='确认删除';return}
+ if(persist(saved.filter((x,n)=>i!==n)))$('storeStatus').textContent='已删除该份存档。'
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');
+ if(b&&!b.disabled&&Object.hasOwn(actions,b.dataset.do))actions[b.dataset.do](Number(b.dataset.id));
+});
+$('panel').addEventListener('click',e=>{if(e.target===$('panel')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('panel').close()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('panel').open&&mode)reset()});
+const quick={'#outside':0,'#inside':1,'#free':-1};
+if(Object.hasOwn(quick,location.hash)){early=false;side=quick[location.hash]}
+render()
+</script>
+</body>
+</html>
