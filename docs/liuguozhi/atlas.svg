@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 378" width="1080" height="378" lang="zh-CN" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 420" width="1080" height="420" lang="zh-CN" role="img" aria-labelledby="title desc">
   <title id="title">六国舆图</title>
-  <desc id="desc">大河出西峡，经天龙关、十阶镇、临津入海。晋阳在北，铎城在西，上京临北渠，玄丘通陵道，苍梧在南。按世界设定标示相对方位。</desc>
+  <desc id="desc">大河汹涌出西峡，至全图腹心锁龙关由锁龙闸束住，闸即跨河关桥，分出北渠、正流与南汊。大雍旧都雍京紧贴锁龙关正南，御道直连，陵道西通玄丘。正流北岸为十阶镇及沿江四十七镇，东至临津入东海；晋阳在北，铎城在西，上京临北渠，苍梧在东南南汊下游，晋阳与上京之间为通往大朔的北口。</desc>
   <defs>
-    <radialGradient id="land" cx=".55" cy=".45" r=".65">
+    <radialGradient id="land" cx=".53" cy=".46" r=".66">
       <stop stop-color="#21504b"/><stop offset="1" stop-color="#102e2e"/>
     </radialGradient>
     <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
@@ -22,26 +22,40 @@
       <use xlink:href="#crag" transform="translate(80 27) scale(.93)"/>
       <use xlink:href="#crag" transform="translate(56 45) scale(.77)"/>
     </g>
-    <path id="shore" d="M987 -3Q963 39 983 56T971 91Q954 99 975 117L996 129Q1009 139 980 155L974 179 947 206 982 214Q996 233 950 243L943 267 902 273 883 306 850 313Q831 332 855 344L825 380H1081V-3Z"/>
-    <path id="water" d="M-20 240C77 236 80 175 173 183S281 227 342 206 419 158 476 180 542 200 564 194C631 186 649 167 709 193S777 233 826 216 870 188 901 199 938 207 954 206"/>
-    <path id="canal" d="M563 195C583 138 644 163 670 136S692 108 759 103 859 63 865 -6"/>
-    <path id="channel" d="M563 195C614 229 669 207 687 253S752 303 799 292 848 298 866 317"/>
+    <path id="shore" d="M987 -3Q963 39 983 56T971 91Q954 99 975 117L996 129Q1009 139 980 155L974 179 947 198 982 208Q996 227 950 237L943 261 902 269 883 302 850 310Q831 329 855 344L825 380Q818 398 832 422H1081V-3Z"/>
+    <path id="water" d="M-20 226C77 222 80 162 173 170S281 213 342 192 419 144 476 166 542 186 564 180C631 172 649 154 709 180S777 220 826 204 870 176 901 188 938 198 954 198"/>
+    <path id="canal" d="M563 180C583 128 644 152 670 126S694 100 760 96 860 56 866 -6"/>
+    <path id="channel" d="M563 180C620 212 678 202 706 254S760 318 806 310 854 322 866 350"/>
     <g id="capital">
       <circle r="13" fill="#173432" stroke="#f3d796" stroke-width="2"/>
       <rect x="-5" y="-5" width="10" height="10" fill="#f5da9a"/>
     </g>
+    <g id="old-capital">
+      <circle r="17" fill="#143231" stroke="#c8ab6f" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="-8.5" y="-8.5" width="17" height="17" fill="#143231" stroke="#e2c688" stroke-width="1.8"/>
+      <rect x="-3.5" y="-3.5" width="7" height="7" fill="#c8ab6f"/>
+    </g>
   </defs>
-  <rect width="1080" height="378" fill="url(#land)"/>
-  <rect width="1080" height="378" fill="url(#grid)"/>
+  <rect width="1080" height="420" fill="url(#land)"/>
+  <rect width="1080" height="420" fill="url(#grid)"/>
   <g opacity=".52">
-    <use xlink:href="#mountains" transform="translate(109 18) scale(.83 1.05)"/>
-    <use xlink:href="#mountains" transform="translate(52 67) scale(1 1.12)"/>
-    <use xlink:href="#mountains" transform="translate(280 52) scale(.69)"/>
-    <use xlink:href="#mountains" transform="translate(18 216) scale(1.18 1.32)"/>
-    <use xlink:href="#mountains" transform="translate(136 286) scale(.86 .7)"/>
-    <use xlink:href="#mountains" transform="translate(452 274) scale(1.31 .9)"/>
-    <use xlink:href="#mountains" transform="translate(791 72) scale(.89 .77)"/>
-    <use xlink:href="#mountains" transform="translate(560 13) scale(.63 .51)"/>
+    <!-- 西峡北侧与铎城周围 -->
+    <use xlink:href="#mountains" transform="translate(109 16) scale(.83 1.02)"/>
+    <use xlink:href="#mountains" transform="translate(52 62) scale(1 1.08)"/>
+    <!-- 铎城与晋阳之间 -->
+    <use xlink:href="#mountains" transform="translate(274 44) scale(.69)"/>
+    <!-- 晋阳东侧与北口西缘 -->
+    <use xlink:href="#crag" transform="translate(506 18) scale(.62 .52)"/>
+    <!-- 北口东缘 -->
+    <use xlink:href="#crag" transform="translate(652 14) scale(.66 .54)"/>
+    <!-- 西峡南侧与玄丘西南外缘（保持雍京周围开阔） -->
+    <use xlink:href="#mountains" transform="translate(18 206) scale(1.16 1.24)"/>
+    <use xlink:href="#mountains" transform="translate(132 294) scale(.84 .72)"/>
+    <use xlink:href="#mountains" transform="translate(232 332) scale(.84 .60)"/>
+    <!-- 苍梧西南山脊 -->
+    <use xlink:href="#crag" transform="translate(632 346) scale(.86 .56)"/>
+    <!-- 上京与临津之间石场山 -->
+    <use xlink:href="#mountains" transform="translate(792 66) scale(.89 .75)"/>
   </g>
   <use xlink:href="#shore" fill="url(#sea)" stroke="#7fa39d" stroke-width="2"/>
   <g fill="none" stroke="#90c9bf" stroke-linecap="round">
@@ -53,33 +67,59 @@
     <use xlink:href="#channel" stroke-width="8.5"/>
     <use xlink:href="#channel" stroke="#39736e" stroke-width="5.5"/>
   </g>
-  <g stroke="#e1bc76" stroke-width="2.7" fill="none" stroke-dasharray="7 6" opacity=".93">
-    <path d="M252 155Q315 168 354 150T479 157L557 192 477 94"/>
-    <path d="M759 103Q682 75 632 113T558 192C650 165 688 149 750 177S854 163 936 206"/>
-    <path d="M355 286Q390 248 427 244T558 192C612 241 650 227 684 264L738 290"/>
+  <!-- 次级古道：北口塞北古道、雍京御道、玄丘陵道 -->
+  <g stroke="#c9b17b" stroke-width="1.9" fill="none" stroke-dasharray="4 6" opacity=".68">
+    <path d="M610 15Q598 78 580 124T558 178"/>
+    <path d="M558 250V279"/>
+    <path d="M336 294Q438 296 541 296"/>
   </g>
-  <g font-family="'Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="34" font-weight="bold" fill="#fff0cd" text-anchor="middle" stroke="#153635" paint-order="stroke" stroke-width="6">
-    <use xlink:href="#capital" x="252" y="155"/><text x="252" y="125">铎城</text>
-    <use xlink:href="#capital" x="477" y="94"/><text x="477" y="66">晋阳</text>
-    <use xlink:href="#capital" x="759" y="103"/><text x="759" y="76">上京</text>
-    <use xlink:href="#capital" x="936" y="206"/><text x="928" y="176">临津</text>
-    <use xlink:href="#capital" x="738" y="290"/><text x="738" y="341">苍梧</text>
-    <use xlink:href="#capital" x="355" y="286"/><text x="355" y="337">玄丘</text>
-    <circle cx="767" cy="219" r="5" stroke="#264742" stroke-width="1.5"/>
-    <g fill="#b8d5c8" font-size="22" stroke-width="4" letter-spacing="3">
-      <text x="768" y="256">十阶镇</text>
-      <text x="330" y="190">大河</text>
-      <text x="729" y="144">北渠</text>
-      <text x="653" y="284">南汊</text>
-      <text x="1018" y="212">东</text><text x="1018" y="243">海</text>
+  <!-- 六道官道 -->
+  <g stroke="#e1bc76" stroke-width="2.7" fill="none" stroke-dasharray="7 6" opacity=".93">
+    <path d="M248 146Q312 158 352 140T474 146L557 178 468 86"/>
+    <path d="M760 96Q682 68 632 104T558 178C636 146 696 134 768 146S864 152 936 198"/>
+    <path d="M336 294Q380 242 424 236T558 178C618 220 660 220 698 268L758 310"/>
+  </g>
+  <g font-family="'Noto Serif CJK SC','Songti SC','SimSun',serif" font-size="33" font-weight="bold" fill="#fff0cd" text-anchor="middle" stroke="#153635" paint-order="stroke" stroke-width="6">
+    <!-- 六国都城 -->
+    <use xlink:href="#capital" x="248" y="146"/><text x="248" y="117">铎城</text>
+    <use xlink:href="#capital" x="468" y="86"/><text x="468" y="58">晋阳</text>
+    <use xlink:href="#capital" x="760" y="96"/><text x="760" y="69">上京</text>
+    <use xlink:href="#capital" x="936" y="198"/><text x="928" y="168">临津</text>
+    <use xlink:href="#capital" x="758" y="310"/><text x="758" y="358">苍梧</text>
+    <use xlink:href="#capital" x="336" y="294"/><text x="336" y="343">玄丘</text>
+    <!-- 大雍旧都 · 雍京（紧贴锁龙关正南，稳居全图腹心） -->
+    <use xlink:href="#old-capital" x="558" y="296"/>
+    <text x="558" y="338" font-size="29" fill="#f0d9a8">雍京</text>
+    <text x="558" y="359" font-size="15" fill="#c7b081" stroke-width="3.5" letter-spacing="2">大雍旧都</text>
+    <!-- 十阶镇（大河北岸、北渠以南） -->
+    <circle cx="746" cy="184" r="5" fill="#fff0cd" stroke="#264742" stroke-width="1.5"/>
+    <g fill="#b8d5c8" font-size="21" stroke-width="4" letter-spacing="3">
+      <text x="746" y="168" font-size="19">十阶镇</text>
+      <text x="330" y="176">大河</text>
+      <text x="702" y="126" font-size="19">北渠</text>
+      <text x="668" y="288" font-size="19">南汊</text>
+      <text x="1018" y="206">东</text><text x="1018" y="237">海</text>
     </g>
-    <g transform="translate(558 192)" fill="#f6d796" stroke="#173432" stroke-width="2">
-      <path d="M-36 7V-5H-23V-20H23V-5H36V7H7V0A7 7 0 0 0-7 0V7Z"/>
+    <!-- 地理与古道注记 -->
+    <g fill="#9fc4b6" font-size="15" font-weight="normal" stroke-width="3.5" letter-spacing="2">
+      <text x="618" y="44" text-anchor="start">北口</text>
+      <text x="618" y="62" text-anchor="start" font-size="13" opacity=".88">通大朔</text>
+      <text x="572" y="271" text-anchor="start" font-size="13" opacity=".88">御道</text>
+      <text x="444" y="284" font-size="14" opacity=".86">陵道</text>
+      <text x="826" y="238" font-size="13" letter-spacing="1.5" opacity=".82">沿江四十七镇</text>
+    </g>
+    <!-- 锁龙关 · 锁龙闸（闸即桥，跨河而建） -->
+    <g transform="translate(558 178)" fill="#f6d796" stroke="#173432" stroke-width="2">
+      <!-- 桥闸墩孔 -->
+      <path d="M-38 11V-5H-23V-20H23V-5H38V11H24V2A4 4 0 0 0 16 2V11H4V2A4 4 0 0 0 -4 2V11H-16V2A4 4 0 0 0 -24 2V11Z"/>
       <path d="M-32-18Q-16-18-9-30H9Q16-18 32-18L28-13H-28Z"/>
       <path d="M-22-31Q-9-33 0-43 9-33 22-31L18-27H-18Z"/>
-      <rect x="-68" y="16" width="136" height="52" fill="#a43829" stroke="#e8bd79" stroke-width="1.5"/>
-      <text y="54" fill="#fff0cd" stroke="none" letter-spacing="4">天龙关</text>
+      <rect x="-64" y="14" width="128" height="39" fill="#a43829" stroke="#e8bd79" stroke-width="1.5"/>
+      <text y="44" font-size="29" fill="#fff0cd" stroke="none" letter-spacing="4">锁龙关</text>
+      <rect x="-46" y="53" width="92" height="19" fill="#233f3b" stroke="#d5b36e" stroke-width="1.2"/>
+      <text y="67" font-size="12" font-weight="normal" fill="#f0d79e" stroke="none" letter-spacing="4">锁龙闸</text>
     </g>
+    <!-- 图额 -->
     <g transform="translate(40 35)" fill="#f6e9c5" stroke="#d1af72" stroke-width="1.2">
       <rect width="60" height="170" fill="#133131"/>
       <rect x="4" y="4" width="52" height="162" fill="none"/>
@@ -87,8 +127,8 @@
     </g>
   </g>
   <g stroke="#dfc18b" fill="none">
-    <rect x="10" y="10" width="1060" height="358" stroke-width="2" opacity=".75"/>
-    <rect x="15" y="15" width="1050" height="348" opacity=".52"/>
-    <path d="M10 39H30V23H23V30H39V10M1041 10V30H1057V23H1050V39H1070M10 339H30V355H23V348H39V368M1041 368V348H1057V355H1050V339H1070"/>
+    <rect x="10" y="10" width="1060" height="400" stroke-width="2" opacity=".75"/>
+    <rect x="15" y="15" width="1050" height="390" opacity=".52"/>
+    <path d="M10 39H30V23H23V30H39V10M1041 10V30H1057V23H1050V39H1070M10 381H30V397H23V390H39V410M1041 410V390H1057V397H1050V381H1070"/>
   </g>
 </svg>
