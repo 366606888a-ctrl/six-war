@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="206" viewBox="0 0 1080 206" lang="zh-CN" role="img" aria-labelledby="title desc">
+  <title id="title">六国志</title>
+  <desc id="desc">架空历史战争策略游戏。右侧为第一回玄丘北门初阵，前列两盾夹一枪，中列三队乡勇，后列两队弓手。</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".32">
+      <stop stop-color="#102d31"/><stop offset=".58" stop-color="#1e4744"/><stop offset="1" stop-color="#112e33"/>
+    </linearGradient>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#a8d4be" stroke-opacity=".09"/>
+    </pattern>
+    <path id="terrain" d="M385 248C415 210 411 175 465 159S502 124 511 90 597 70 621 40 592 4 680-43" fill="none"/>
+    <g id="ridge">
+      <use xlink:href="#terrain"/><use xlink:href="#terrain" x="10" y="7"/>
+      <use xlink:href="#terrain" x="20" y="14"/><use xlink:href="#terrain" x="30" y="21"/>
+      <use xlink:href="#terrain" x="40" y="28"/><use xlink:href="#terrain" x="50" y="35"/>
+    </g>
+    <g id="tile">
+      <rect x="-22" y="-22" width="44" height="44" rx="3" stroke="#89aea0" stroke-opacity=".45" fill="#061f25" fill-opacity=".22"/>
+      <path d="M-3 0H3M0-3V3" stroke="#87b1a1" opacity=".48"/>
+    </g>
+    <g id="line">
+      <use xlink:href="#tile" x="-150"/><use xlink:href="#tile" x="-100"/><use xlink:href="#tile" x="-50"/>
+      <use xlink:href="#tile"/><use xlink:href="#tile" x="50"/><use xlink:href="#tile" x="100"/><use xlink:href="#tile" x="150"/>
+    </g>
+    <g id="unit">
+      <rect x="-21" y="-21" width="42" height="42" rx="3" fill="#f1dfb6" stroke="#d1ac70" stroke-width="2"/>
+      <rect x="-17.5" y="-17.5" width="35" height="35" rx="1" fill="none" stroke="#96733f" stroke-opacity=".55"/>
+    </g>
+  </defs>
+  <rect width="1080" height="206" fill="url(#ink)"/>
+  <rect width="1080" height="206" fill="url(#mesh)"/>
+  <g stroke="#adc9a6" opacity=".17" stroke-width="1.3">
+    <use xlink:href="#ridge" transform="translate(-48 -23)"/>
+    <use xlink:href="#ridge" transform="translate(12 19)"/>
+    <use xlink:href="#ridge" transform="translate(72 61)"/>
+  </g>
+  <g stroke="#e8ca89" stroke-width="1.5" fill="none" opacity=".8">
+    <path d="M0 1H1080M0 205H1080M21 42V20H43M21 164V186H43M1037 20H1059V42M1037 186H1059V164"/>
+    <path d="M27 34V26H35M27 172V180H35M1045 26H1053V34M1045 180H1053V172"/>
+  </g>
+  <!-- 关楼、城门和水纹组成方印。 -->
+  <g transform="translate(56 51)">
+    <rect width="104" height="104" rx="9" fill="#ae402c" stroke="#edac73" stroke-width="2"/>
+    <rect x="6" y="6" width="92" height="92" rx="5" fill="none" stroke="#ffd7a4" stroke-width="2"/>
+    <path fill="#ffedc7" d="M49 14h6v7l24 12 9-2-5 9H21l-5-9 9 2 24-12zM29 44h9v10h9V44h10v10h9V44h9v10h7v16h-8v-8H30v8h-8V54h7z"/>
+    <path fill="none" stroke="#ffedc7" stroke-width="4.5" d="M35 72V58h34v14m-25-1v-2a8 8 0 0 1 16 0v2M20 79q8-5 16 0t16 0 16 0 16 0M20 88q8-5 16 0t16 0 16 0 16 0"/>
+  </g>
+  <g font-family="'Noto Serif CJK SC','Songti SC',SimSun,serif" font-weight="bold">
+    <text x="194" y="116" font-size="86" letter-spacing="19" fill="#fff1ce">六国志</text>
+    <text x="199" y="158" font-size="23" letter-spacing="6" fill="#dec48f">架空历史战争策略游戏</text>
+    <g transform="translate(819 103)" text-anchor="middle" font-size="26" fill="#1c3834">
+      <use xlink:href="#line" y="-50"/><use xlink:href="#line"/><use xlink:href="#line" y="50"/>
+      <use xlink:href="#unit" x="-50" y="-50"/><use xlink:href="#unit" x="50" y="-50"/>
+      <rect x="-21" y="-71" width="42" height="42" rx="3" fill="#a43926" stroke="#f3c58a" stroke-width="2"/>
+      <text x="-50" y="-41">盾</text><text y="-41" fill="#fff4d6">枪</text><text x="50" y="-41">盾</text>
+      <use xlink:href="#unit" x="-50"/><use xlink:href="#unit"/><use xlink:href="#unit" x="50"/>
+      <text x="-50" y="9">勇</text><text y="9">勇</text><text x="50" y="9">勇</text>
+      <use xlink:href="#unit" x="-50" y="50"/><use xlink:href="#unit" x="50" y="50"/>
+      <text x="-50" y="59">弓</text><text x="50" y="59">弓</text>
+    </g>
+    <g text-anchor="middle" fill="#e4c387" font-size="20">
+      <path stroke="#dfbd81" d="M617 33V62M617 144V173"/>
+      <text x="617" y="98">玄</text><text x="617" y="124">丘</text>
+    </g>
+  </g>
+</svg>
