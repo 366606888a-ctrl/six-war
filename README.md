@@ -135,7 +135,7 @@ npm run build   # 修改 src/ 或 assets/ 后重新打包 index.html
 ### 现行资料与适用范围
 - **协作与交接**　[项目规范](AGENTS.md) · [作者决定](docs/decisions.md) · [任务卡示例](docs/tasks/T-001-协作机制.md)
 - **创作资料**　[现行资料目录](docs/liuguozhi/README.md#现行资料)
-- **世界观地基**：[大雍、大朔与山河志](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [S 值地理索引](docs/liuguozhi/atlas.md)
+- **世界观地基**：[大雍、大朔与山河志](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [S 值地理索引](docs/liuguozhi/atlas.md) · [开国与上京旧史（草案）](docs/liuguozhi/old-history.md)
 - **核心人物**　[六主姓名已定稿，列传正文修订中](docs/liuguozhi/leaders.md)
 - **美术协作**：[美术协作手册（新版）](docs/liuguozhi/art.md)
 - **游戏与开发**：[游戏设计总纲](docs/design.md) · [开发与验证文档](docs/development.md)
