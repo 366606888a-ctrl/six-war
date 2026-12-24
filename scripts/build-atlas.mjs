@@ -48,7 +48,7 @@ export const S_ENTITIES = [
   // 六道治所、学府与重镇军寨 (S50-S64)
   { id: 'S50', name: '晋阳', mapLabel: '晋阳', sub: '晋阳都督府', group: '治所学宫镇寨', li: [-265, 450], note: '高台盆地 · 晋阳都督', status: '已定稿基准' },
   { id: 'S51', name: '临津', mapLabel: '临津', sub: '转运使府', group: '治所学宫镇寨', li: [965, -35], note: '江海换装 · 转运使府', status: '已定稿基准' },
-  { id: 'S52', name: '玄丘', mapLabel: '玄丘', sub: '诸城议盟', group: '治所学宫镇寨', li: [-525, -410], note: '学林城盟 · 依 D-005', status: '已定稿基准' },
+  { id: 'S52', name: '玄丘', mapLabel: '玄丘', sub: '诸城议盟', group: '治所学宫镇寨', li: [-525, -410], note: '学林城盟 · 已依 D-014 解禁', status: '已定稿基准' },
   { id: 'S53', name: '铎城', mapLabel: '铎城', sub: '铎城大匠府', group: '治所学宫镇寨', li: [-640, 165], note: '锁龙世家 · 铎城大匠', status: '已定稿基准' },
   { id: 'S54', name: '上京', mapLabel: '上京', sub: '太祖龙兴陪都', group: '治所学宫镇寨', li: [565, 385], note: '龙兴陪都 · 旧律原典', status: '已定稿基准' },
   { id: 'S55', name: '苍梧', mapLabel: '苍梧', sub: '都尉府', group: '治所学宫镇寨', li: [615, -535], note: '羁縻水乡 · 苍梧都尉', status: '已定稿基准' },
@@ -60,7 +60,7 @@ export const S_ENTITIES = [
   { id: 'S61', name: '西峡大铸场', mapLabel: '西峡大铸场', sub: null, group: '治所学宫镇寨', li: [-745, 245], note: '急流水排冶铁工坊', status: '草案（可随时改名）' },
   { id: 'S62', name: '东海大盐场', mapLabel: '东海大盐场', sub: null, group: '治所学宫镇寨', li: [965, -185], note: '滨海盐滩 · 临津财源', status: '草案（可随时改名）' },
   { id: 'S63', name: '北渠堰镇', mapLabel: '北渠堰镇', sub: null, group: '治所学宫镇寨', li: [405, 285], note: '北渠中段护堤军屯', status: '草案（可随时改名）' },
-  { id: 'S64', name: '西南二十四城盟域', mapLabel: '西南二十四城盟域', sub: null, group: '治所学宫镇寨', li: [-660, -560], note: '丘陵城邑示意（D-005）', status: '暂缓（依 D-005）' },
+  { id: 'S64', name: '西南二十四城盟域', mapLabel: '西南二十四城盟域', sub: null, group: '治所学宫镇寨', li: [-660, -560], note: '四带城邑示意（逐城留白）', status: '草案（逐城命名留白）' },
 
   // 塞外大朔 (S80-S82)
   { id: 'S80', name: '白草川', mapLabel: '白草川', sub: '草原牧场', group: '塞外大朔', li: [420, 885], note: '大朔草原牧场', status: '草案（可随时改名）' },
@@ -759,7 +759,7 @@ export function buildSixWarAtlasSVG() {
     <text x="2192" y="1958" font-family="'Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#e2d0a5">基准里程：御道 80 里（半日） · 北口至锁龙关约 650 里 · 锁龙关至临津海口约 970 里 · 主图幅面 2400 × 2240 里</text>
     <text x="2192" y="1986" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" fill="#a8c3b9">1. 坐标以${esc(E('S01').mapLabel)} [S01] 为原点 (0,0)，向东为 +x，向北为 +y；1 架空里 ≈ 500 米，外框刻度非经纬度。</text>
     <text x="2192" y="2010" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" fill="#a8c3b9">2. 疆界示大雍「一畿六道」旧制与第十年割据态势；${esc(E('S59').mapLabel)} [S59] 为京畿·上京·临津三方缓冲带（D-009）。</text>
-    <text x="2192" y="2034" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" fill="#a8c3b9">3. ${esc(E('S64').mapLabel)} [S64] 依 D-005 仅作点阵示意；稳定 S 编号与显示名解耦，各据点/山泽草案名可随时修订。</text>
+    <text x="2192" y="2034" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" fill="#a8c3b9">3. ${esc(E('S64').mapLabel)} [S64] 已依 D-014 解禁，示四带城邑点阵（逐城留白）；稳定 S 编号与显示名解耦，草案名可随时修订。</text>
   </g>`;
 
   const compassSvg = `
@@ -823,7 +823,7 @@ export function buildSixWarAtlasSVG() {
       <text x="142" y="88" font-family="'Noto Serif CJK SC',serif" font-size="49" font-weight="bold" fill="#fff0cd" letter-spacing="10">六国舆图</text>
       <text x="456" y="86" font-family="'Noto Serif CJK SC',serif" font-size="21" fill="#d9c698" letter-spacing="2">大雍一畿六道旧制 · 第十年列国割据与北朔山河形胜全图</text>
       <text x="3144" y="69" font-family="'Noto Sans CJK SC',sans-serif" font-size="16" font-weight="600" fill="#f3d896" text-anchor="end">山河形胜与 S 值地理参考详图 · v2.0（S 编号稳定，草案据点名可随时修订）</text>
-      <text x="3144" y="97" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" fill="#a8c3b9" text-anchor="end">原点：${esc(E('S01').mapLabel)} [S01] (0, 0) · 计里画方：1 格 = 200 架空里 · 依据 D-001～D-011（玄丘依 D-005 暂缓）</text>
+      <text x="3144" y="97" font-family="'Noto Sans CJK SC',sans-serif" font-size="14" fill="#a8c3b9" text-anchor="end">原点：${esc(E('S01').mapLabel)} [S01] (0, 0) · 计里画方：1 格 = 200 架空里 · 依据 D-001～D-015（玄丘已由 D-014 解禁）</text>
       <line x1="52" y1="126" x2="3144" y2="126" stroke="#d9b974" stroke-width="1.2" opacity="0.55"/>
     </g>
   </g>
