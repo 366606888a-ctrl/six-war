@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" lang="zh-CN" role="img" aria-labelledby="elev-title elev-desc">
+  <title id="elev-title">三阶相对高程纵剖面与人工北渠反哺演进示意</title>
+  <desc id="elev-desc">西峡 S16、锁龙关 S01、云蓄泽 S33、北渠堰镇 S63、上京 S54 与东海 S35 的概念相对高程剖面，叠加雍京 S02 南岸高台及大河正流 S30 悬河剖面，并对比开国初期旱作军屯与三百年后北渠依赖。</desc>
+  <defs>
+    <linearGradient id="bg-elev" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2726"/>
+      <stop offset="1" stop-color="#0b1d1c"/>
+    </linearGradient>
+    <linearGradient id="rock-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a574f"/>
+      <stop offset="1" stop-color="#142f2c"/>
+    </linearGradient>
+    <linearGradient id="main-river-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58a69e" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#1a403e" stop-opacity="0.06"/>
+    </linearGradient>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#92cbc2"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0cf87"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d96754"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="1600" height="900" fill="url(#bg-elev)"/>
+  <rect x="14" y="14" width="1572" height="872" rx="4" fill="none" stroke="#d9b974" stroke-width="1.8" opacity="0.8"/>
+  <rect x="20" y="20" width="1560" height="860" rx="2" fill="none" stroke="#b99c62" stroke-width="0.8" opacity="0.45"/>
+
+  <!-- Header -->
+  <rect x="44" y="34" width="44" height="44" rx="3" fill="#a43829" stroke="#f2cf88" stroke-width="1.5"/>
+  <text x="66" y="63" font-family="'Noto Serif CJK SC',serif" font-size="21" font-weight="bold" fill="#fff2d2" text-anchor="middle">剖</text>
+  <text x="104" y="59" font-family="'Noto Serif CJK SC',serif" font-size="27" font-weight="bold" fill="#fff0cd" letter-spacing="3">三阶高程纵剖面与人工北渠（S31）供水演进示意</text>
+  <text x="104" y="81" font-family="'Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#9fc2b7">概念高程示意（草案 · 非底图重绘）｜高程以东海 S35 平均海面 0 m 为零点，平面坐标与 S 编号以 atlas.svg v2.0（D-011）为准</text>
+  <rect x="1390" y="40" width="166" height="30" rx="4" fill="#163634" stroke="#d9b974" stroke-width="1"/>
+  <text x="1473" y="60" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#f3d896" text-anchor="middle">关联 #3 / G-01 / T-007</text>
+  <line x1="44" y1="96" x2="1556" y2="96" stroke="#d9b974" stroke-width="1.1" opacity="0.5"/>
+
+  <!-- Upper Panel: Elevation Cross-Section -->
+  <rect x="44" y="112" width="1512" height="482" rx="4" fill="#112b2a" stroke="#c9a86a" stroke-width="1.3"/>
+  <text x="68" y="142" font-family="'Noto Serif CJK SC',serif" font-size="18" font-weight="bold" fill="#f5da9a" letter-spacing="1.5">一、西峡 → 锁龙关 → 人工北渠（实线）/ 大河正流悬河（虚线）→ 东海 相对高程剖面</text>
+
+  <!-- Tier Background Bands -->
+  <!-- Chart area: x=112..1498, y=166..522 (356px height => 0m at y=506, 360m at y=170, ~0.933px/m) -->
+  <rect x="112" y="166" width="388" height="340" fill="#204540" opacity="0.28"/>
+  <rect x="500" y="166" width="660" height="340" fill="#255447" opacity="0.18"/>
+  <rect x="1160" y="166" width="340" height="340" fill="#143639" opacity="0.34"/>
+  <line x1="500" y1="166" x2="500" y2="506" stroke="#d9b974" stroke-width="1" stroke-dasharray="5 5" opacity="0.45"/>
+  <line x1="1160" y1="166" x2="1160" y2="506" stroke="#d9b974" stroke-width="1" stroke-dasharray="5 5" opacity="0.45"/>
+
+  <!-- Tier Titles -->
+  <text x="306" y="189" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#e6cfa0" text-anchor="middle">第一阶 · 高源与峡谷控水区</text>
+  <text x="830" y="189" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#a8dfca" text-anchor="middle">第二阶 · 高位调蓄与台原反哺灌区（北渠自流段）</text>
+  <text x="1330" y="189" font-family="'Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#9ed0cc" text-anchor="middle">第三阶 · 尾闾泄洪与海口</text>
+
+  <!-- Y-Axis Gridlines -->
+  <!-- y(m) = 506 - m * 0.90 (0m->506, 100m->416, 200m->326, 300m->236, 350m->191) -->
+  <g stroke="#c9b484" stroke-width="0.7" opacity="0.22">
+    <line x1="112" y1="506" x2="1500" y2="506"/>
+    <line x1="112" y1="416" x2="1500" y2="416"/>
+    <line x1="112" y1="326" x2="1500" y2="326"/>
+    <line x1="112" y1="236" x2="1500" y2="236"/>
+  </g>
+  <g font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#a8c3b9" text-anchor="end">
+    <text x="102" y="510">0 m</text>
+    <text x="102" y="420">+100 m</text>
+    <text x="102" y="330">+200 m</text>
+    <text x="102" y="240">+300 m</text>
+  </g>
+  <text x="64" y="346" font-family="'Noto Sans CJK SC',sans-serif" font-size="12.5" fill="#d9c698" text-anchor="middle" transform="rotate(-90 64 346)">概念相对高程（以东海为 0 m）</text>
+
+  <!-- Sea Block on Right -->
+  <rect x="1392" y="502" width="108" height="24" fill="#184d52" stroke="#85cbc6" stroke-width="1"/>
+  <text x="1446" y="494" font-family="'Noto Serif CJK SC',serif" font-size="14" font-weight="bold" fill="#9ed8ce" text-anchor="middle">东海 S35</text>
+  <text x="1446" y="520" font-family="'Noto Sans CJK SC',sans-serif" font-size="11" fill="#cceae5" text-anchor="middle">0 m 基准</text>
+
+  <!-- Terrain Bedrock Polygon (Northern Canal Route: S53/S16 -> S01 -> S33 -> S63 -> S54 -> Sea) -->
+  <!-- Key points: x=140(+330m:209), 260(+260m:272), 410(+175m:349), 478(+148m:373), 500(+140m:380), 690(+98m:418), 860(+80m:434), 1040(+62m:450), 1140(+58m:454), 1392(+2m:504) -->
+  <path d="M 112 212 L 155 204 L 245 258 L 320 296 L 405 344 L 468 370 L 498 378 L 540 398 L 620 412 L 668 424 L 740 426 L 845 438 L 930 442 L 1018 452 L 1110 456 L 1220 478 L 1392 504 L 1392 526 L 112 526 Z" fill="url(#rock-fill)" stroke="#7fa698" stroke-width="1.4"/>
+
+  <!-- Main River S30 Lower Floodplain / Suspended River (Dashed lower curve reference) -->
+  <!-- S01(498, 378) -> S58(635, +70m:443 ground, river +76m:438) -> S59(940, +30m:479 ground, river +37m:473) -> S51(1392, +2m:504) -->
+  <path d="M 498 378 Q 570 428, 638 438 Q 820 456, 980 471 Q 1190 486, 1392 502" fill="none" stroke="#62b6ac" stroke-width="3.2" stroke-dasharray="9 6" opacity="0.88"/>
+  <path d="M 498 386 Q 570 436, 638 446 Q 820 465, 980 480 Q 1190 493, 1392 506" fill="none" stroke="#d99a64" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.85"/>
+  <!-- Highlight Suspended Riverbed wedge near S59 -->
+  <path d="M 605 436 Q 820 456, 980 471 Q 1190 486, 1392 502 L 1392 506 Q 1190 493, 980 480 Q 820 465, 605 445 Z" fill="#d96754" opacity="0.22"/>
+
+  <!-- North Canal S31 Waterline (Continuous glowing cyan line, +155m at S01 to +60m at S54 farmland, then to 0m sea) -->
+  <!-- S01 前池(445,+160m:362) -> S01闸首(498,+155m:366) -> S33(690,+100m:416) -> S63(860,+80m:434) -> S54灌区(1055,+60m:452) -> 尾闾(1392,+2m:504) -->
+  <path d="M 380 326 Q 438 358, 492 362 L 492 374 Q 440 370, 380 338 Z" fill="#469691" opacity="0.85"/>
+  <path d="M 498 366 L 675 415 L 725 415 L 860 433 L 1068 450 L 1225 475 L 1392 502" fill="none" stroke="#92cbc2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 498 366 L 675 415 L 725 415 L 860 433 L 1068 450 L 1225 475 L 1392 502" fill="none" stroke="#2d6e68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Flow Arrows on Canal -->
+  <line x1="560" y1="382" x2="608" y2="395" stroke="#92cbc2" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+  <line x1="775" y1="421" x2="825" y2="428" stroke="#92cbc2" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+  <line x1="948" y1="438" x2="998" y2="443" stroke="#92cbc2" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+  <line x1="1260" y1="480" x2="1310" y2="488" stroke="#92cbc2" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <!-- S01 Dam Structure Icon & connector line (drawn behind S02 box) -->
+  <line x1="498" y1="343" x2="498" y2="232" stroke="#f2cf88" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <rect x="490" y="343" width="16" height="44" rx="2" fill="#a43829" stroke="#f2cf88" stroke-width="1.6"/>
+  <line x1="486" y1="343" x2="510" y2="343" stroke="#f6dfa8" stroke-width="3"/>
+
+  <!-- S02 Yongjing South Bank Terrace marker (floating reference marker near S01) -->
+  <rect x="488" y="392" width="60" height="10" fill="#596d62" stroke="#f0cf87" stroke-width="1.2"/>
+  <line x1="518" y1="392" x2="518" y2="365" stroke="#f0cf87" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+  <rect x="404" y="295" width="160" height="36" rx="3" fill="#173836" stroke="#e4c37d" stroke-width="1"/>
+  <text x="484" y="311" font-family="'Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="600" fill="#f5da9a" text-anchor="middle">雍京 S02（南岸参考）</text>
+  <text x="484" y="325" font-family="'Noto Sans CJK SC',sans-serif" font-size="10.2" fill="#c9b88e" text-anchor="middle">高台 +120–135 m · 不临正流</text>
+  <line x1="484" y1="331" x2="484" y2="342" stroke="#e4c37d" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- S33 High-level Reservoir Embankment -->
+  <path d="M 668 411 L 732 411 L 728 426 L 672 426 Z" fill="#2c7a78" stroke="#96e0d8" stroke-width="1.2"/>
+  <rect x="729" y="407" width="8" height="20" fill="#c9a86a"/>
+
+  <!-- S63 Canal Weir Town Icon -->
+  <rect x="850" y="421" width="18" height="14" fill="#233b39" stroke="#e4c37d" stroke-width="1.3"/>
+
+  <!-- S54 Shangjing High Platform City (城池 +80–95m, 灌区 +55–70m) -->
+  <path d="M 978 448 L 992 421 L 1068 421 L 1082 448 Z" fill="#3a665a" stroke="#f0d390" stroke-width="1.5"/>
+  <rect x="1008" y="407" width="44" height="14" fill="#173836" stroke="#f5d996" stroke-width="1.4"/>
+  <polygon points="1004,407 1030,396 1056,407" fill="#a43829" stroke="#f5d996" stroke-width="1"/>
+  <!-- Farmland band east/south of Shangjing -->
+  <rect x="1078" y="446" width="90" height="8" fill="#5aa16f" opacity="0.85"/>
+  <text x="1123" y="421" font-family="'Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="600" fill="#9fdba8" text-anchor="middle">低坪灌区</text>
+  <text x="1123" y="436" font-family="'Noto Sans CJK SC',sans-serif" font-size="10.8" fill="#82b88d" text-anchor="middle">+55–70 m</text>
+
+  <!-- Callout Labels -->
+  <g font-family="'Noto Sans CJK SC',sans-serif">
+    <!-- S53 / S16 -->
+    <text x="172" y="228" font-size="13.5" font-weight="bold" fill="#fff0cd" text-anchor="middle">铎城 S53 高谷</text>
+    <text x="172" y="246" font-size="11.5" fill="#b3d0c4" text-anchor="middle">+260–400 m</text>
+    <text x="315" y="280" font-size="13.5" font-weight="bold" fill="#dff1e9" text-anchor="middle">西峡 S16</text>
+    <text x="315" y="297" font-size="11" fill="#a8c3b9" text-anchor="middle">急湍不冻</text>
+    <text x="412" y="392" font-size="11.5" fill="#9fd9d0" text-anchor="middle">壅水前池</text>
+    <text x="412" y="407" font-size="11" fill="#83bbb3" text-anchor="middle">+155–170 m</text>
+
+    <!-- S01 -->
+    <rect x="408" y="205" width="180" height="44" rx="4" fill="#a43829" stroke="#f2cf88" stroke-width="1.3"/>
+    <text x="498" y="224" font-size="14" font-weight="bold" fill="#fff2d2" text-anchor="middle">锁龙关·锁龙闸 S01</text>
+    <text x="498" y="241" font-size="11" fill="#f7dca4" text-anchor="middle">基面 +140–150 m · 分水原点</text>
+
+    <!-- Hydraulic Slope Callout -->
+    <rect x="614" y="264" width="388" height="52" rx="4" fill="#163a35" stroke="#85cbc6" stroke-width="1.2"/>
+    <text x="808" y="286" font-size="13" font-weight="bold" fill="#a8e3df" text-anchor="middle">北渠自流水力复核（S01 → S54 灌区）</text>
+    <text x="808" y="305" font-size="11.3" fill="#d5ebe7" text-anchor="middle">实渠 720–760 里（360–380 km）｜落差 95 m｜比降 0.250‰–0.273‰</text>
+    <line x1="700" y1="316" x2="700" y2="365" stroke="#85cbc6" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.6"/>
+
+    <!-- S33 -->
+    <text x="700" y="381" font-size="12.5" font-weight="bold" fill="#a8e3df" text-anchor="middle">云蓄泽 S33（草案名）</text>
+    <text x="700" y="396" font-size="10.8" fill="#9fc2b7" text-anchor="middle">高位调蓄陂塘 +95–105 m</text>
+
+    <!-- S63 -->
+    <text x="860" y="395" font-size="12.5" font-weight="bold" fill="#e5d7b0" text-anchor="middle">北渠堰镇 S63</text>
+    <text x="860" y="410" font-size="10.8" fill="#9fc2b7" text-anchor="middle">+75–85 m</text>
+
+    <!-- S54 -->
+    <text x="1030" y="370" font-size="14" font-weight="bold" fill="#fff0cd" text-anchor="middle">上京 S54（城池高台）</text>
+    <text x="1030" y="388" font-size="11.5" fill="#ebd4a2" text-anchor="middle">+80–95 m · 免受大河泛滥</text>
+
+    <!-- S58 / S59 Suspended river note -->
+    <text x="688" y="476" font-size="11.5" fill="#f0c892" text-anchor="middle">十阶镇 S58（+65–75 m）</text>
+    <rect x="748" y="489" width="388" height="22" rx="3" fill="#0d2221" fill-opacity="0.88"/>
+    <text x="942" y="504" font-size="11.3" fill="#f0a894" text-anchor="middle">正流 S30 淤高成悬河（高于两岸地面 +5–10 m）· 四十七镇 S59</text>
+    <text x="1298" y="468" font-size="11.5" fill="#9ed8ce" text-anchor="middle">北渠排涝泄道（东海尾闾）</text>
+  </g>
+
+  <!-- Inline Legend for Upper Chart -->
+  <g transform="translate(1140, 206)" font-family="'Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#d9e3dc">
+    <rect x="0" y="0" width="342" height="76" rx="4" fill="#0d2221" stroke="#c9a86a" stroke-width="0.9" opacity="0.92"/>
+    <line x1="16" y1="21" x2="54" y2="21" stroke="#92cbc2" stroke-width="4.5"/>
+    <text x="64" y="25">人工北渠 S31 纵剖面水位（自流反哺）</text>
+    <line x1="16" y1="43" x2="54" y2="43" stroke="#62b6ac" stroke-width="2.8" stroke-dasharray="7 5"/>
+    <text x="64" y="47">大河正流 S30 参考水位（三百年淤高）</text>
+    <line x1="16" y1="63" x2="54" y2="63" stroke="#d99a64" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <text x="64" y="67">正流两岸低地地面（悬河溃口风险带）</text>
+  </g>
+
+  <!-- Footnote inside Upper Panel -->
+  <text x="68" y="576" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#9fbdb2">注：纵横比例非 1:1（纵向高度大幅夸张以利辨识梯级）。晋阳盆地 S50（+320–450 m）、玄丘台地 S52（+220–320 m，依 D-005 仅记宏观）均位于第一阶高源之外围。</text>
+
+  <!-- Lower Panel: Founding Era vs Year-300 Dependency Comparison -->
+  <!-- Left Card -->
+  <rect x="44" y="612" width="742" height="232" rx="4" fill="#112b2a" stroke="#c9a86a" stroke-width="1.3"/>
+  <rect x="44" y="612" width="742" height="40" rx="4" fill="#183e3b"/>
+  <text x="68" y="638" font-family="'Noto Serif CJK SC',serif" font-size="18" font-weight="bold" fill="#e6cfa0" letter-spacing="1.5">二、开国前 / 立国初期：上京台原（旱作军屯）</text>
+  <text x="764" y="637" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#a8c3b9" text-anchor="end">水源低依赖 · 独立自足</text>
+  <line x1="44" y1="652" x2="786" y2="652" stroke="#c9a86a" stroke-width="1" opacity="0.5"/>
+
+  <g font-family="'Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#e4e6dc">
+    <!-- Diagram boxes inside left card -->
+    <rect x="70" y="676" width="182" height="62" rx="4" fill="#173a37" stroke="#9fc2b7" stroke-width="1.2"/>
+    <text x="161" y="702" font-weight="bold" fill="#fff0cd" text-anchor="middle">S14 塞东岭山溪 + 井窖</text>
+    <text x="161" y="724" font-size="12" fill="#b3d0c4" text-anchor="middle">季节性雨水与融雪</text>
+
+    <line x1="252" y1="707" x2="300" y2="707" stroke="#92cbc2" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+    <rect x="306" y="676" width="204" height="62" rx="4" fill="#1e4439" stroke="#d9b974" stroke-width="1.2"/>
+    <text x="408" y="702" font-weight="bold" fill="#f5da9a" text-anchor="middle">高亢台原 · 粟麦旱作</text>
+    <text x="408" y="724" font-size="12" fill="#cbd9c8" text-anchor="middle">免遭大河泛滥 · 上限偏低</text>
+
+    <line x1="510" y1="707" x2="558" y2="707" stroke="#f0cf87" stroke-width="2" marker-end="url(#arrow-gold)"/>
+
+    <rect x="564" y="676" width="196" height="62" rx="4" fill="#233b39" stroke="#d9b974" stroke-width="1.2"/>
+    <text x="662" y="702" font-weight="bold" fill="#fff0cd" text-anchor="middle">小规模铁血边军</text>
+    <text x="662" y="724" font-size="12" fill="#c9b88e" text-anchor="middle">耕战严律 · 东取海盐争霸</text>
+
+    <rect x="70" y="762" width="690" height="62" rx="4" fill="#0d2322" stroke="#7ea294" stroke-width="0.9"/>
+    <text x="90" y="788" font-size="13" fill="#cbe0d7">• <tspan font-weight="bold" fill="#f5da9a">地缘自主</tspan>：不受关南大河总闸卡脖，靠严律与旱作军屯即可独立生存。</text>
+    <text x="90" y="812" font-size="13" fill="#cbe0d7">• <tspan font-weight="bold" fill="#f5da9a">太祖决策</tspan>：正都定雍京 S02，尊上京 S54 为龙兴陪都并辟北渠 S31 反哺（呼应 D-008）。</text>
+  </g>
+
+  <!-- Right Card -->
+  <rect x="814" y="612" width="742" height="232" rx="4" fill="#112b2a" stroke="#a43829" stroke-width="1.5"/>
+  <rect x="814" y="612" width="742" height="40" rx="4" fill="#3a2320"/>
+  <text x="838" y="638" font-family="'Noto Serif CJK SC',serif" font-size="18" font-weight="bold" fill="#ffd9a8" letter-spacing="1.5">三、三百年后：皇恩反哺化作咽喉死穴（第十年）</text>
+  <text x="1534" y="637" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#f0b89e" text-anchor="end">水源极高依赖 · 闸闭绝收</text>
+  <line x1="814" y1="652" x2="1556" y2="652" stroke="#d96754" stroke-width="1" opacity="0.5"/>
+
+  <g font-family="'Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#e4e6dc">
+    <rect x="840" y="676" width="182" height="62" rx="4" fill="#4f221b" stroke="#f0cf87" stroke-width="1.3"/>
+    <text x="931" y="702" font-weight="bold" fill="#fff0cd" text-anchor="middle">S01 锁龙闸北 3 孔</text>
+    <text x="931" y="724" font-size="12" fill="#f5cab3" text-anchor="middle">主水源命门 · 他道控上游</text>
+
+    <line x1="1022" y1="707" x2="1070" y2="707" stroke="#d96754" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+    <rect x="1076" y="676" width="204" height="62" rx="4" fill="#1e4a44" stroke="#85cbc6" stroke-width="1.2"/>
+    <text x="1178" y="702" font-weight="bold" fill="#a8e3df" text-anchor="middle">北渠千里水田 + 漕运</text>
+    <text x="1178" y="724" font-size="12" fill="#c7e6e2" text-anchor="middle">人口数倍膨胀 · 不可逆锁定</text>
+
+    <line x1="1280" y1="707" x2="1328" y2="707" stroke="#d96754" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+    <rect x="1334" y="676" width="196" height="62" rx="4" fill="#3b2320" stroke="#e07962" stroke-width="1.3"/>
+    <text x="1432" y="702" font-weight="bold" fill="#ffd9a8" text-anchor="middle">闸闭 / 暗裂即绝收</text>
+    <text x="1432" y="724" font-size="12" fill="#f0b89e" text-anchor="middle">旧山溪远不足养超载人口</text>
+
+    <rect x="840" y="762" width="690" height="62" rx="4" fill="#1f1a19" stroke="#c96e59" stroke-width="0.9"/>
+    <text x="860" y="788" font-size="13" fill="#ebd9d2">• <tspan font-weight="bold" fill="#ffd9a8">权谋反讽</tspan>：当年太祖反哺之恩，三百年后反成压制龙兴陪都最冷酷的缰绳。</text>
+    <text x="860" y="812" font-size="13" fill="#ebd9d2">• <tspan font-weight="bold" fill="#ffd9a8">逼出主张</tspan>：上京无力武力夺上游，被迫死磕「水权入律、公廷共管」（高衡线）。</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="870" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#8fb0a5">注：本图为概念高程与演进逻辑示意（草案），供 #1 / #2 / #3 三项联审；最终高程与地名经作者裁决后再同步回写 docs/liuguozhi/yong.md 与 atlas.svg v2.1。</text>
+  <text x="1556" y="870" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" fill="#c7b58b" text-anchor="end">《六国志》地理逻辑校核 · T-007 · elevation-and-canal.svg</text>
+</svg>
