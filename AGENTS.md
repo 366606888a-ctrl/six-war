@@ -4,7 +4,7 @@
 
 ## 接到指令
 
-1. 从[项目首页](README.md)找到本次涉及的资料，核对[决策记录](docs/decisions.md)与[任务交接](docs/tasks/README.md)。作者已明确的决定直接执行。当前暂缓项见 [D-005](docs/decisions.md#d-005-玄丘暂缓)。
+1. 从[项目首页](README.md)找到本次涉及的资料，核对[决策记录](docs/decisions.md)与[任务交接](docs/tasks/README.md)。作者已明确的决定直接执行。原玄丘暂缓（`D-005`）已由 [D-014](docs/decisions.md#d-014-废止-d-005全面解除玄丘暂缓并将玄丘纳入-m1) 解除。
 2. 用 `git status -sb`、`git rev-parse HEAD` 确认分支、起点和已有改动。需要对齐主线时，先比较目标提交，避免把过期工作区当成最新版本。保留其他任务的修改。
 3. 并行、跨对话或跨专业的工作，按[模板](docs/tasks/TEMPLATE.md)记录目标、执行者、依据、可改范围和验证方法。先查有无同一任务，续做时更新原卡。独立完成的小改动可只写提交说明。
 
