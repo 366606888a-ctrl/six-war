@@ -10,7 +10,7 @@
 
 > [!IMPORTANT]
 > **v0.2 六道重构**　继续修订列传，统一新版兵表、时期与部署规则。下列各线工作均以作者具体指令为准。[玄丘相关调整暂缓](docs/decisions.md#d-005-玄丘暂缓)，现有设定、军规和战例保持原样。
-> - **世界观依据**　[大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg)
+> - **世界观依据**　[大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [S 值地理索引](docs/liuguozhi/atlas.md)
 > - **人物依据**　[六主列传](docs/liuguozhi/leaders.md)中的六主姓名已定稿，列传正文仍为草案。其他已单独确认的设定继续有效。
 > - **旧稿用途**　[历史试稿与原型](#早期试演与旧稿归档仅作框架参考待替换)供追溯和回归验证。天龙关、东浮桥、四十七村、皇陵与守陵甲士、关学与讲武堂、18 位旧副将等设定均已废弃。
 
@@ -131,7 +131,7 @@ npm run build   # 修改 src/ 或 assets/ 后重新打包 index.html
 ### 现行资料与适用范围
 - **协作与交接**　[项目规范](AGENTS.md) · [作者决定](docs/decisions.md) · [任务卡示例](docs/tasks/T-001-协作机制.md)
 - **创作资料**　[现行资料目录](docs/liuguozhi/README.md#现行资料)
-- **世界观地基**：[大雍、大朔与山河志](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg)
+- **世界观地基**：[大雍、大朔与山河志](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [S 值地理索引](docs/liuguozhi/atlas.md)
 - **核心人物**　[六主姓名已定稿，列传正文修订中](docs/liuguozhi/leaders.md)
 - **美术协作**：[美术协作手册（新版）](docs/liuguozhi/art.md)
 - **游戏与开发**：[游戏设计总纲](docs/design.md) · [开发与验证文档](docs/development.md)
