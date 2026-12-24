@@ -2,6 +2,8 @@
 
 [项目首页](../README.md) · [世界观硬基准](liuguozhi/yong.md) · [六主列传](liuguozhi/leaders.md) · [开发与验证](development.md)
 
+**策划交接**　按[作者决定](decisions.md)核对生效范围和暂缓项。提交新规则时在[任务卡](tasks/TEMPLATE.md)中列明时期、触发条件、例外及一组应触发和不应触发的战例。数据字段见[新版数据交接](development.md#新版数据交接)。
+
 > [!NOTE]
 > **新旧基准衔接说明**：本总纲确立的核心战棋玩法（限分编军、21 格自由部署、军规/军制/武备三层取舍、自动交锋与回放复盘）继续有效。下文举例涉及的旧地名、旧兵名与旧将领名（如「北门八队」「守陵甲士」「罗照雪」等）均出自早期试演稿，将随 [yong.md](liuguozhi/yong.md) 与 [leaders.md](liuguozhi/leaders.md) 新格局统一替换；同时，战棋队伍数与分数永远只是桌面抽象，不约束小说万军尺度。
 
