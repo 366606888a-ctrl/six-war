@@ -139,7 +139,7 @@
   <!-- Channel Text Labels -->
   <g font-family="'Noto Sans CJK SC',sans-serif">
     <text x="150" y="388" font-size="13.5" font-weight="bold" fill="#d9efe9" text-anchor="middle">西峡 S16 急流</text>
-    <text x="166" y="476" font-size="12" fill="#a8dad3" text-anchor="middle">壅水前池（+155–170 m）</text>
+    <text x="166" y="476" font-size="12" fill="#a8dad3" text-anchor="middle">壅水前池（+155–160 m）</text>
     <text x="488" y="246" font-size="12.8" font-weight="bold" fill="#9fd9d0" stroke="#153533" stroke-width="3.6" paint-order="stroke">北渠 S31（北 3 孔 · ~25%）</text>
     <text x="415" y="458" font-size="12.5" font-weight="bold" fill="#9fd9d0" stroke="#153533" stroke-width="3.4" paint-order="stroke">正流 S30（中 6 孔 · ~50%）→ 四十七镇 S59</text>
     <text x="562" y="672" font-size="12.5" font-weight="bold" fill="#9fd9d0" stroke="#153533" stroke-width="3.4" paint-order="stroke">南汊 S32（南 3 孔 · ~25%）</text>
@@ -213,7 +213,7 @@
     <text x="1190" y="288" font-size="10.8" font-weight="600" fill="#a8e3df" stroke="#143230" stroke-width="3.6" paint-order="stroke" text-anchor="middle">中段堰闸（正流）</text>
     <text x="1348" y="288" font-size="10.8" font-weight="600" fill="#a8e3df" stroke="#143230" stroke-width="3.6" paint-order="stroke" text-anchor="middle">南 3 孔（南汊）</text>
     <rect x="960" y="421" width="460" height="24" rx="3" fill="#3a201c" stroke="#ff735c" stroke-width="0.9"/>
-    <text x="1190" y="437" font-size="11.5" fill="#ffcfc2" text-anchor="middle">九年暗伤区：炮震隐裂 + 春汛淘刷 + 冬日冻融（仅靠浅表补浆撑至第十年）</text>
+    <text x="1190" y="437" font-size="11.5" fill="#ffcfc2" text-anchor="middle">旧式抛石、内部爆破未遂与春汛冲击致裂，九年间淘刷与冻融加深暗伤</text>
   </g>
 
   <!-- ====== RIGHT BOTTOM: EAST-WEST CROSS SECTION (ALONG FLOW) ====== -->
