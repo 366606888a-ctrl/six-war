@@ -76,7 +76,7 @@ flowchart TB
 
 ## 世界观与六国
 
-大雍三百年筑**锁龙闸**驯大河、定鼎**雍京**，末年四「壅」而衰。北口之外的集权强权**大朔**铁骑南下，直逼**锁龙关**。朝廷下旨毁闸断桥以自保，代价是下游**沿江四十七镇**。六道统帅不奉诏、不毁闸，正面挡住大朔铁骑——大雍中央集权根基一夜尽失，雍京沦为诏书不出宫门的空壳皇城。九年后六国并立，大朔磨刀待发，共守旧约将满，谁来接管这座锁龙关？
+大雍三百年筑**锁龙闸**驯大河、定鼎**雍京**，末年因**水、粮、路、言四「壅」（堵塞）**而衰。北口之外的集权强权**大朔**铁骑南下，直逼**锁龙关**。朝廷下旨毁闸断桥以自保，代价是下游**沿江四十七镇**。六道统帅不奉诏、不毁闸，正面挡住大朔铁骑——大雍中央集权根基一夜尽失，雍京沦为诏书不出宫门的空壳皇城。九年后六国并立，大朔磨刀待发，共守旧约将满，谁来接管这座锁龙关？
 
 [![六国舆图。大河自西峡至锁龙关（锁龙闸），分出北渠、正流与南汊；大雍旧都雍京紧贴锁龙关正南，北岸为十阶镇与沿江四十七镇，晋阳与上京之间为通往大朔的北口。](docs/liuguozhi/atlas.svg)](docs/liuguozhi/yong.md)
 
@@ -89,14 +89,14 @@ flowchart TB
 | 上京<br>[高衡](docs/liuguozhi/world.md#上京--高衡字允中重立能审国君的公廷) | 公廷审君 | **列阵**<br>盾弩同列 |
 | 苍梧<br>[高骞](docs/liuguozhi/world.md#苍梧--高骞字子游给每个人一条离开的路) | 跨境择籍 | **藏锋**<br>伏兵待机 |
 
-[大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [二十四位将领](docs/liuguozhi/art.md#人物索引) · [六项守关任务](docs/liuguozhi/armies.md#旧朝末年--守关) · [十五段邦交与恩怨](docs/liuguozhi/world.md#六国往来)
+[大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [六主列传](docs/liuguozhi/leaders.md) · [二十四位将领（旧稿）](docs/liuguozhi/art.md#人物索引) · [六项守关任务](docs/liuguozhi/armies.md#旧朝末年--守关) · [十五段邦交与恩怨](docs/liuguozhi/world.md#六国往来)
 
 ## 项目架构
 
 | 工作方向 | 从这里开始 |
 | --- | --- |
 | 系统策划 | [设计总纲](docs/design.md) → [分期军表](docs/liuguozhi/armies.md) → [会战兵书](docs/liuguozhi/army-book.pdf) |
-| 小说与设定 | [世界观硬基准](docs/liuguozhi/yong.md) → [创作纲领](docs/liuguozhi/README.md) → [世界设定（旧稿）](docs/liuguozhi/world.md) → [第一回（旧稿）](docs/liuguozhi/01.md) |
+| 小说与设定 | [世界观硬基准](docs/liuguozhi/yong.md) → [六主列传](docs/liuguozhi/leaders.md) → [创作纲领](docs/liuguozhi/README.md) → [世界设定（旧稿）](docs/liuguozhi/world.md) → [第一回（旧稿）](docs/liuguozhi/01.md) |
 | 美术 | [人物、时代与军备依据](docs/liuguozhi/art.md) → [原型素材](assets/) |
 | 程序与测试 | [源码](src/) → [构建脚本](scripts/build.mjs) → [测试](tests/) · [开发文档](docs/development.md) |
 
@@ -105,7 +105,7 @@ flowchart TB
 | 模块 | 状态 | 可核对的成果 |
 | --- | --- | --- |
 | 战斗与回放 | 🟢 原型可运行 | [战斗推演](src/battle.js) · [回放校验](tests/test-battle.js) |
-| 世界与人物 | 🟡 地基封板，人物重塑中 | [大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [新版舆图](docs/liuguozhi/atlas.svg) · [旧版设定稿](docs/liuguozhi/world.md) |
+| 世界与人物 | 🟡 地基封板，六主列传草案完成 | [大雍、大朔与锁龙关](docs/liuguozhi/yong.md) · [六主列传](docs/liuguozhi/leaders.md) · [新版舆图](docs/liuguozhi/atlas.svg) · [旧版设定稿](docs/liuguozhi/world.md) |
 | 历史小说 | 🟡 第一回试稿 | [正文与北门阵图](docs/liuguozhi/01.pdf) |
 | 兵书与编军 | 🟡 可独立试排 | [两期军表](docs/liuguozhi/armies.md) · [编军页源码](docs/liuguozhi/muster.html) |
 | 新版美术 | 🟡 独立创作 | [协作资料](docs/liuguozhi/art.md)，新版素材待整合 |
@@ -140,4 +140,4 @@ npm test
 
 ## 资料中心
 
-[世界观硬基准](docs/liuguozhi/yong.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [设计总纲](docs/design.md) · [创作资料目录](docs/liuguozhi/README.md) · [世界设定集 PDF](docs/liuguozhi/world.pdf) · [兵书 XLSX](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/army-book.xlsx) · [第一回与演武 HTML](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/01.html) · [小说与编军资料包 ZIP](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/liuguozhi.zip)
+[世界观硬基准](docs/liuguozhi/yong.md) · [六主列传](docs/liuguozhi/leaders.md) · [新版六国舆图](docs/liuguozhi/atlas.svg) · [设计总纲](docs/design.md) · [创作资料目录](docs/liuguozhi/README.md) · [世界设定集 PDF](docs/liuguozhi/world.pdf) · [兵书 XLSX](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/army-book.xlsx) · [第一回与演武 HTML](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/01.html) · [小说与编军资料包 ZIP](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/liuguozhi.zip)

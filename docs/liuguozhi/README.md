@@ -13,6 +13,7 @@
 | 资料 | 在线阅读 | 下载后使用 |
 | --- | --- | --- |
 | 大雍、大朔与山河志（硬基准） | [大雍、大朔与锁龙关](yong.md) · [新版六国舆图](atlas.svg) | 大地基已封板，待人物与时间线定稿后回写旧稿 |
+| 六主列传（人物基准草案） | [六国领袖年龄、出身、起势与掣肘](leaders.md) | 待审阅定稿后回写世界设定集 |
 | 第一回与北门演武 | [小说试稿](01.md) · [含阵图的 PDF](01.pdf) | [阅读正文并试排六地初阵（HTML）](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/01.html) |
 | 世界设定集《天龙关的第十年》 | [六国列传与关系](world.md) · [PDF](world.pdf) | [查阅两国之间的恩怨（HTML）](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/world.html) |
 | 分期编军 | [开篇军表与精锐的来历](armies.md) | [调整军费、兵种和阵形（HTML）](https://github.com/366606888a-ctrl/six-war/raw/refs/heads/main/docs/liuguozhi/muster.html) |

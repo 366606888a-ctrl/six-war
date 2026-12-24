@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 420" width="1080" height="420" lang="zh-CN" role="img" aria-labelledby="title desc">
   <title id="title">六国舆图</title>
-  <desc id="desc">大河汹涌出西峡，至全图腹心锁龙关由锁龙闸束住，闸即跨河关桥，分出北渠、正流与南汊。大雍旧都雍京紧贴锁龙关正南，御道直连，陵道西通玄丘。正流北岸为十阶镇及沿江四十七镇，东至临津入东海；晋阳在北，铎城在西，上京临北渠，苍梧在东南南汊下游，晋阳与上京之间为通往大朔的北口。</desc>
+  <desc id="desc">大河汹涌出西峡，至全图腹心锁龙关由锁龙闸束住，闸即跨河关桥，分出北渠、正流与南汊。大雍旧都雍京紧贴锁龙关正南，御道直连，驰道西通玄丘。正流北岸为十阶镇及沿江四十七镇，东至临津入东海；晋阳在北，铎城在西，上京临北渠，苍梧在东南南汊下游，晋阳与上京之间为通往大朔的北口。</desc>
   <defs>
     <radialGradient id="land" cx=".53" cy=".46" r=".66">
       <stop stop-color="#21504b"/><stop offset="1" stop-color="#102e2e"/>
@@ -67,7 +67,7 @@
     <use xlink:href="#channel" stroke-width="8.5"/>
     <use xlink:href="#channel" stroke="#39736e" stroke-width="5.5"/>
   </g>
-  <!-- 次级古道：北口塞北古道、雍京御道、玄丘陵道 -->
+  <!-- 次级古道：北口塞北古道、雍京御道、玄丘驰道 -->
   <g stroke="#c9b17b" stroke-width="1.9" fill="none" stroke-dasharray="4 6" opacity=".68">
     <path d="M610 15Q598 78 580 124T558 178"/>
     <path d="M558 250V279"/>
@@ -105,7 +105,7 @@
       <text x="618" y="44" text-anchor="start">北口</text>
       <text x="618" y="62" text-anchor="start" font-size="13" opacity=".88">通大朔</text>
       <text x="572" y="271" text-anchor="start" font-size="13" opacity=".88">御道</text>
-      <text x="444" y="284" font-size="14" opacity=".86">陵道</text>
+      <text x="444" y="284" font-size="14" opacity=".86">驰道</text>
       <text x="826" y="238" font-size="13" letter-spacing="1.5" opacity=".82">沿江四十七镇</text>
     </g>
     <!-- 锁龙关 · 锁龙闸（闸即桥，跨河而建） -->
