@@ -255,8 +255,8 @@
   <!-- Head difference arrow -->
   <line x1="1116" y1="638" x2="1116" y2="720" stroke="#ff7d66" stroke-width="2" marker-start="url(#arr-gold2)" marker-end="url(#arr-flood)"/>
   <rect x="920" y="582" width="192" height="38" rx="3" fill="#173836" stroke="#92cbc2" stroke-width="1"/>
-  <text x="1016" y="600" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" font-weight="bold" fill="#a8e3df" text-anchor="middle">高水头蓄能（壅水前池）</text>
-  <text x="1016" y="614" font-size="10.5" fill="#c7e6e2" font-family="'Noto Sans CJK SC',sans-serif" text-anchor="middle">抬高北渠进水 · 亦放大溃坝威力</text>
+  <text x="1016" y="600" font-family="'Noto Sans CJK SC',sans-serif" font-size="12" font-weight="bold" fill="#a8e3df" text-anchor="middle">中低水头分水壅水段（消杀急流）</text>
+  <text x="1016" y="614" font-size="10.5" fill="#c7e6e2" font-family="'Noto Sans CJK SC',sans-serif" text-anchor="middle">稳住北渠进水 · 溃后失消能分沙</text>
 
   <text x="1190" y="568" font-family="'Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="bold" fill="#fff0cd" text-anchor="middle">石桥御道 + 闸房</text>
   <text x="1394" y="670" font-family="'Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="bold" fill="#e5d5ad" text-anchor="middle">消能阶梯堰 + 下游急滩</text>
