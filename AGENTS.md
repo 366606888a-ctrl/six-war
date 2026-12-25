@@ -28,7 +28,7 @@
 
 | 方向 | 工作入口 | 交付时写清 |
 | --- | --- | --- |
-| 剧情与小说 | [世界观](docs/liuguozhi/yong.md)、[列传](docs/liuguozhi/leaders.md) | 时期、已确认字段、候选改动及对人物和战役的影响 |
+| 剧情与小说 | [正文目录](README.md#正文)、[写作手记](docs/liuguozhi/novel/notes.md) | 按 [D-017](docs/decisions.md#d-017-先写小说随正文修订设定) 先写正文，遇到设定冲突记下暂用写法，积累后集中修订。游戏开发暂缓 |
 | 美术 | [美术手册](docs/liuguozhi/art.md) | 时期、势力、用途、来源、尺寸、裁切、预览和依赖草案的细节 |
 | 策划与数值 | [设计总纲](docs/design.md) | 适用时期、触发与例外、预期结果、正反战例 |
 | 程序与测试 | [开发与验证](docs/development.md) | 影响的入口、数据和阵码兼容性、复现步骤与测试结果 |
